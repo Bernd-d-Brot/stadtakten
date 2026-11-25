@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-<meta name="robots" content="noindex, nofollow">
 <meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stadtakten – Indikatoren lesen, Prozesse erkennen</title>
+<title>Stadtakten – Klausurkompass, Indikatoren, Prozesse</title>
 <style>
 :root{--bg:#f6f5f1;--card:#fff;--soft:#efeee9;--tx:#1f1e1c;--tx2:#5f5e5a;--tx3:#8a8983;--bd:rgba(0,0,0,.12);--bd2:rgba(0,0,0,.22);
 --acc:#185FA5;--accbg:#E6F1FB;--ok:#3B6D11;--okbg:#EAF3DE;--warn:#854F0B;--warnbg:#FAEEDA;--bad:#A32D2D;--badbg:#FCEBEB;
@@ -151,6 +151,225 @@ function wittChart(){
  s+='</svg><div class="small"><span style="color:#D85A30">■</span> natürlicher Saldo &nbsp; <span style="color:#378ADD">■</span> Wanderungssaldo &nbsp; ● Bilanz</div>';
  return s+SRC('Amt für Statistik Berlin-Brandenburg (2005–2025); eigene Darstellung');
 }
+
+/* ---------- Akten 4 und 5 (25.11.2026): I3 Wittenberge Stadtumbau, I4 Detroit Leuchtturm-Check ---------- */
+const MF45='<div class="small"><b>Modellfall (ausgedacht)</b></div>';
+const W9=T([["ab 2013","Jedes Jahr ziehen mehr Menschen zu als fort; wegen des Sterbeüberschusses bleibt die Einwohnerzahl bei rund 17 000."],
+ ["ab 2015","Land und städtische WGW sanieren leere Gründerzeithäuser, z. B. Goethestraße 7 (15 Jahre leer, 2019 bezogen)."],
+ ["2018–2026","Die WGW baut den Bahnhof um: Coworking, Gründerzentrum, Gastronomie."],
+ ["ab 2019","„Summer of Pioneers“: 20 digital Arbeitende wohnen zur Probe hier, etwa die Hälfte bleibt; danach Probewohnen: rund 70 % bleiben."],
+ ["2015","Das Land bewilligt kein neues Abrissgeld; leere Wohnungen dürfen für Geflüchtete hergerichtet werden."],
+ ["2020","Neue Bauplätze für Einfamilienhäuser, z. B. am Klärenweg."],
+ ["2024","Die Stadt will den großen Abriss im Allende-Viertel stoppen: Einwohnerzahl stabil, die Wohnungen werden gebraucht; ein geplantes Eigenheimgebiet liegt wegen der Baukrise auf Eis."],
+ ["2024","Külzberg: zwei Plattenbauten (48 Wohnungen) abgerissen, ein drittes Haus wird barrierefreies Modellhaus."],
+ ["2024/25","Grundschulen an der Kapazitätsgrenze; zweiter Hortanbau an der Schule im Allende-Viertel; Ärztehaus in der Innenstadt."],
+ ["Bilanz 2023","17,6 % der Wohnungen stehen leer – so viele wie 2014, obwohl seit 2005 rund 1 700 Wohnungen abgerissen wurden."]])+
+ '<div class="src">Zusammenstellung nach AfS Berlin-Brandenburg, LBV Brandenburg, Nordkurier, KOMMUNAL (2013–2026)</div>';
+const DD=T([["2014","Stadtrat verkauft 39 städtische Grundstücke für je 1 $ an Firmen der Familie Ilitch. Versprochen: „The District Detroit“, 50 Blocks. Bedingung: rund 200 Mio. $ Folgeinvestitionen in fünf Jahren, sonst entfällt eine Steuergutschrift."],
+ ["2017","Little Caesars Arena eröffnet: 863 Mio. $, davon 324 Mio. $ öffentlich. Angekündigt: 686 Wohnungen."],
+ ["2018","Rund ein Fünftel der Fläche der Teilviertel sind Parkplätze und Parkhäuser; an Spieltagen bis 50 $ je Auto."],
+ ["2019","Investitionsziel gilt als erreicht – angerechnet u. a. die Firmenzentrale von Little Caesars und zwei Parkhäuser."],
+ ["2021","Keine der 686 Wohnungen fertig. Gebaut: Arena, Firmenzentrale, Wirtschaftsfakultät, ein Bürogebäude."],
+ ["2023","Neuer Plan mit einem weiteren Investor: 695 Mietwohnungen, ein Fünftel bezahlbar; Stadtrat 8 : 1 für 616 Mio. $ Steuerförderung über 35 Jahre. 6 000 Dauerarbeitsplätze sind eine Prognose, keine Zusage."],
+ ["2025","Von 100 Gemeinwohl-Zusagen sind 50 nicht begonnen, 14 erledigt."]])+
+ '<div class="src">Michigan Public, Metro Times, BridgeDetroit, City of Detroit (CBO-Bericht 2025), Related; Stand 22.11.2026</div>';
+const DZ=T([["Medianes Haushaltseinkommen 2020–2024","Detroit 39 938 $","USA 80 734 $"],["Armutsquote 2020–2024","Detroit 32,7 %","USA 12,5 %"],
+ ["Greater Downtown (rund 5 % der Stadtfläche), Einwohner 2012–2022","+29 % auf 22 600",""],["Mittelschicht-Haushalte stadtweit","69 000 → 63 300",""],["Detroiterinnen und Detroiter ohne Auto","rund ein Drittel",""]])+
+ '<div class="src">U.S. Census Bureau (ACS 2020–2024); Detroit Future City 2024</div>';
+
+/* Akte 4 */
+const A4={id:"a4",nr:4,t:"Wittenberge – der zweite Blick",bez:"Stunde 3",ab:"2026-11-24",
+ intro:"Rückbau am Rand, Aufwertung der Mitte, Zuzug: Was der Plan von 2014 wollte, was das Planspiel beschlossen hat – und was wirklich geschah. Du übst, Stadtumbaumaßnahmen nach Kriterien abzuwägen und prüfbar zu empfehlen.",
+ merk:"Stadtumbau ist Planung unter Unsicherheit. Abriss allein senkt den Leerstand nicht dauerhaft; wer umbaut, statt abzureißen, hält sich Wege offen. Jede Maßnahme verteilt Gewinne und Lasten – frag immer: für wen?",
+ N:[
+ {typ:"mc",tg:"sch,SK,2",mat:W9,q:"Seit 2005 wurden rund 1 700 Wohnungen abgerissen, trotzdem stehen 2023 so viele leer wie 2014. Welche Erklärung ist am besten begründet?",
+  o:[["Abriss senkt den Leerstand nur, solange nicht zugleich neu gebaut wird und die Nachfrage nicht weiter sinkt.",1,"Leerstand ist ein Verhältnis aus Angebot und Nachfrage. Sinkt die Zahl der Haushalte weiter oder kommen neue Wohnungen hinzu (z. B. Eigenheime), frisst das den Effekt des Abrisses auf."],
+     ["Der Abriss hat den Leerstand erhöht, weil durch ihn die Mieten in der ganzen Stadt gestiegen sind.",0,"Dafür gibt es im Material keinen Beleg; die Kaltmieten lagen um 2013 bei rund 4,50 € je m²."],
+     ["Die Zahl muss falsch sein, denn jeder Abriss senkt den Leerstand sofort und dauerhaft um denselben Wert.",0,"Leerstand ist ein Anteil. Er hängt auch davon ab, wie viele Haushalte es gibt und wie viele Wohnungen neu entstehen."],
+     ["Der Leerstand hängt vor allem von der Zahl der Geburten ab, die seit 2005 in der Stadt deutlich gestiegen ist.",0,"Die Geburten blieben in etwa stabil, und sie wirken erst nach Jahrzehnten auf die Nachfrage nach Wohnungen."]],k:["leer","bau"]},
+ {typ:"mc",tg:"sch,SK,2",q:"Warum empfehlen Fachleute, Plattenbauten „von außen nach innen“ abzureißen statt verteilt dort, wo gerade am meisten leer steht?",
+  o:[["Das Viertel wird kleiner und bleibt kompakt; Straßen und Leitungen am Rand können ganz wegfallen.",1,"Verteilte Lücken zerreißen ein Viertel, und für die übrigen Häuser müssen alle Netze weiter betrieben werden – so die Erfahrung aus dem Stadtumbau Ost."],
+     ["Am Rand wohnen meist die meisten Menschen, deshalb sinkt dort der Leerstand durch Abriss am stärksten.",0,"Leere Wohnungen liegen meist verstreut in vielen Blöcken. Das Argument für „außen nach innen“ ist die kompakte Stadt."],
+     ["Weil Bund und Land Fördergeld ausschließlich für den Abriss ganzer Blöcke am Stadtrand vergeben.",0,"Eine solche Bedingung nennen die Projektakten nicht; Wittenberge riss 2002–2013 auch in der Innenstadt ab."],
+     ["Damit in der Mitte des Viertels Platz für neue Einfamilienhäuser mit großen Gärten entsteht.",0,"Bauland für Eigenheime (K3) ist eine andere Maßnahme – und konkurriert eher mit dem Bestand."]],k:["leer","versorg","flaeche"]},
+ {typ:"mc",tg:"sch,MK,2",mat:T([["Allende-Viertel","2002","2013"],["Wohnungen","2 515","1 820"],["davon leer 2013","","381 (21 %)"]])+'<div class="src">Stadt Wittenberge (Hermann), Vortrag 06.05.2014</div>',q:"Um wie viel Prozent sank die Zahl der Wohnungen im Allende-Viertel von 2002 bis 2013?",
+  o:[["um rund 28 %",1,"(2 515 − 1 820) : 2 515 ≈ 0,28. 695 Wohnungen weniger, davon rund 450–490 durch Abriss."],["um rund 21 %",0,"21 % ist der Anteil leerer Wohnungen 2013 (381 von 1 820) – nicht der Rückgang."],["um rund 38 %",0,"Du hast auf den Endwert bezogen (695 : 1 820 ≈ 38 %). Bezugsgröße ist der Ausgangswert 2 515."],["um rund 15 %",0,"Das wäre ein Rückgang um knapp 380 Wohnungen; es waren aber 695."]],k:["leer","bau"]},
+ {typ:"mc",tg:"sch,MK,2",mat:T([["Einwohner","2008","2013"],["Innenstadt","5 972","6 137"],["Allende-Viertel","2 564","2 037"]])+'<div class="src">Hermann 2014</div>',q:"Was zeigen die Zahlen?",
+  o:[["Die Innenstadt gewinnt leicht, das Plattenbauviertel verliert rund ein Fünftel.",1,"Innenstadt +165 (≈ +3 %), Allende-Viertel −527 (≈ −21 %). Innerhalb der schrumpfenden Stadt verschiebt sich die Bevölkerung."],
+     ["Beide Teilräume verlieren Einwohner, die Innenstadt aber deutlich langsamer.",0,"Die Innenstadt verliert nicht: 5 972 → 6 137 ist ein Zuwachs."],
+     ["Die Innenstadt verliert, das Plattenbauviertel wächst durch Zuzug von außen.",0,"Genau umgekehrt: Das Allende-Viertel verliert gut 500 Einwohner."],
+     ["Beide Teilräume wachsen, weil Wittenberge insgesamt seit 2008 Einwohner gewinnt.",0,"Das Allende-Viertel schrumpft deutlich; Wittenberge insgesamt schrumpfte, erst ab 2013 ziehen mehr Menschen zu als fort."]],k:["einw"]},
+ {typ:"order",tg:"sch,SK,3",q:"Bringe den Teufelskreis der Schrumpfung in die richtige Reihenfolge – vom Auslöser bis zur Verstärkung.",
+  o:["Betriebe schließen, Arbeitsplätze fallen weg.","Vor allem junge Menschen ziehen fort.","Die Stadt schrumpft und altert.","Wohnungen stehen leer – am Rand und in der Mitte.","Das Wohnumfeld wird unattraktiv.","Weitere Menschen ziehen fort."],
+  fb:"Eine Rückkopplung: Der Leerstand verschlechtert das Wohnumfeld und verstärkt die Abwanderung. Stadtumbau setzt an mehreren Stellen dieses Kreises an – Rückbau, Aufwertung, Zuzug, Daseinsvorsorge.",k:["leer","wandalt","alt"]},
+ {typ:"mc",tg:"sch,MK,1",mat:W9,q:"Warum will die Stadt 2024 den großen Abriss im Allende-Viertel stoppen?",
+  o:[["Die Einwohnerzahl ist stabil, die Wohnungen werden gebraucht.",1,"Die Lage hat sich gegenüber der Prognose von 2014 verändert – der Plan wird angepasst."],
+     ["Das Land hat jede Förderung für den Stadtumbau gestrichen.",0,"Laut Material bewilligte das Land 2015 kein neues Abrissgeld – von einem dauerhaften Ende der Förderung steht dort nichts."],
+     ["Die Mieterinnen und Mieter haben gegen den Abriss vor Gericht gewonnen.",0,"Einen Rechtsstreit nennt das Material nicht."],
+     ["Im Viertel sollen stattdessen Büros und Läden entstehen.",0,"Geplant war dort ein Eigenheimgebiet – es liegt wegen der Baukrise auf Eis."]],k:["leer","einw"]},
+ {typ:"multi",tg:"sch,MK,2",mat:W9,q:"Der Stadtumbauplan von 2014 rechnete mit weiter sinkenden Einwohnerzahlen. Welche Entwicklungen lagen außerhalb dieses Plans? Wähle alle passenden.",
+  o:[["Grundschulen an der Kapazitätsgrenze",1,"Bei weiterer Schrumpfung hätte man eher Schulen geschlossen – nun wird angebaut."],["Probewohnen, nach dem die meisten bleiben",1,"Zuzug von Menschen, die digital arbeiten, kam im Plan nicht vor."],["Abrissstopp im Allende-Viertel",1,"Der Plan sah dort weiteren Rückbau vor."],
+     ["Abriss von Plattenbauten am Stadtrand",0,"Rückbau im Plattenbau war Kern des Plans."],["Sanierung leerer Altbauten in der Innenstadt",0,"Die Aufwertung der Mitte gehörte zum Plan („innen vor außen“)."]],k:["prog","kita"]},
+ {typ:"mc",tg:"sch,UK,2",q:"Ein Planungsbüro beantragt im Stadtrat ein großes Baugebiet für 60 Einfamilienhäuser am Stadtrand. Welcher Einwand trifft den Zielkonflikt am genauesten?",
+  o:[["Neue Häuser am Rand ziehen Haushalte aus Altbau und Plattenbau ab – der Leerstand wandert in den Bestand.",1,"Genau das zeigt die Erfahrung Ostdeutschlands seit 1990: Neubau am Rand und im Umland bei gleichzeitigem Leerstand im Bestand."],
+     ["Einfamilienhäuser sind für Familien in der Prignitz grundsätzlich viel zu teuer und werden nicht gekauft.",0,"In Wittenberge wurden 2013 Grundstücke verkauft, und Bauland ist in den Städten der Prignitz günstig (im Mittel 27 € je m²). Das Problem liegt woanders."],
+     ["Am Stadtrand dürfen in Brandenburg aus Gründen des Naturschutzes keine Wohnhäuser gebaut werden.",0,"Ein solches Verbot gibt es nicht; die Stadt hat 2020 selbst Bauplätze ausgewiesen."],
+     ["Neue Häuser am Rand bringen mehr Verkehr in die Altstadt, weil dort alle Läden liegen.",0,"Ein Nebenaspekt – der Zielkonflikt, um den es im Rat ging, betrifft Fläche und Leerstand im Bestand."]],k:["leer","fneu","bau"]},
+ {typ:"mc",tg:"sch,MK,1",q:"2012 kamen 2 907 Beschäftigte zur Arbeit nach Wittenberge herein, 2 568 Wittenberger fuhren hinaus. Wie groß war der Pendlersaldo?",
+  o:[["+339",1,"Einpendler minus Auspendler: 2 907 − 2 568 = +339. Wittenberge ist ein kleines Arbeitszentrum für das Umland."],["−339",0,"Das Vorzeichen stimmt nicht: Es kommen mehr Menschen herein, als hinausfahren."],["+5 475",0,"Das ist die Summe der Pendler, nicht der Saldo."],["+2 907",0,"Das ist nur die Zahl der Einpendler."]],k:["pendel"]},
+ {typ:"mc",tg:"sch,HK,2",mat:W9,q:"Wittenberge altert; zugleich ziehen mehr Menschen zu als fort, und die Grundschulen sind voll. Welche Empfehlung an den Stadtrat passt dazu am besten?",
+  o:[["Ärzte und Pflege in der Mitte bündeln und Schulen nicht vorschnell schließen.",1,"Beides passt zu den Daten: Sterbeüberschuss und Alterung bleiben, zugleich sind die Grundschulen voll."],
+     ["Alle Schulen bis auf eine schließen, weil der Sterbeüberschuss bleibt.",0,"Die Schulen sind 2024/25 an der Kapazitätsgrenze – Schließen würde das verschärfen."],
+     ["Nur Eigenheime am Rand ausweisen, damit noch mehr Familien kommen.",0,"Das verschiebt den Leerstand nach innen und hilft den Älteren nicht."],
+     ["Pflegeheime an den Stadtrand verlagern, um die Mitte für junge Familien freizuhalten.",0,"Kurze Wege in der Mitte sind für Ältere ein Vorteil; am Rand fehlen Ärzte und Läden."]],k:["versorg","kita","alt"]},
+ {typ:"mc",tg:"sch,UK,2",mat:T([["Prignitz","Wert"],["Betten belegt im Jahresmittel 2013","29 %"],["Übernachtungen Januar 2014","11 012"],["Übernachtungen August 2014","30 944"]])+'<div class="src">AfS Berlin-Brandenburg, Statistische Berichte G IV 1</div>',q:"Was folgt aus den Zahlen für die Idee, Wittenberge vor allem über Tourismus an der Elbe zu stärken?",
+  o:[["Tourismus hilft, ist aber stark saisonal – allein als Stütze zu schwach.",1,"Im August fast dreimal so viele Übernachtungen wie im Januar, die Betten im Mittel nicht einmal zu einem Drittel belegt."],
+     ["Die Stadt braucht dringend neue Hotels, weil die Betten ausgebucht sind.",0,"29 % Belegung heißt: Es gibt eher zu viele als zu wenige Betten."],
+     ["Tourismus spielt keine Rolle, weil im Sommer kaum Gäste kommen.",0,"Im Sommer kommen deutlich mehr Gäste – das Problem ist der Winter."],
+     ["Der Winter ist die stärkste Saison, deshalb lohnt sich ein Hafen.",0,"Lies die Monate genau: Januar ist der schwächste Wert."]],k:["tour"]}
+ ],
+ E:[
+ {typ:"mc",tg:"sch,UK,4",mat:W9,q:"Ein Ratsmitglied sagt 2026: „Der Stadtumbau ist gescheitert – der Leerstand ist so hoch wie 2014.“ Wie bewertest du die Aussage?",
+  o:[["Zu pauschal: Ohne Abriss läge der Leerstand wohl höher, und die Mitte wurde belebt.",1,"Ein Kriterium allein (Leerstandsquote) trägt kein Gesamturteil. Erfolg und Misserfolg hängen davon ab, woran und für wen man misst."],
+     ["Richtig: Der Abriss von 1 700 Wohnungen hatte erkennbar überhaupt keine Wirkung auf den Wohnungsmarkt.",0,"Die gleiche Quote heißt nicht „keine Wirkung“ – man muss fragen, wie hoch sie ohne Abriss wäre."],
+     ["Falsch: Der Leerstand ist seit 2014 deutlich gesunken, das Material zeigt das eindeutig.",0,"Das Material sagt das Gegenteil: 17,6 % wie 2014."],
+     ["Richtig: Der Leerstand ist der einzige sinnvolle Maßstab, an dem man Stadtumbau messen kann.",0,"Stadtumbau verfolgt mehrere Ziele: Kosten, Wohnumfeld, Versorgung, Zuzug. Ein einziger Maßstab verkürzt."]],k:["leer"]},
+ {typ:"mc",tg:"sch,HK,4",q:"Die Stadt plante 2014 mit weiter sinkenden Einwohnerzahlen; seit 2013 ziehen aber mehr Menschen zu als fort. Welche Folgerung für künftige Stadtumbaupläne ist am besten begründet?",
+  o:[["Schritt für Schritt planen, regelmäßig überprüfen und dort umbauen statt abreißen, wo die Zukunft offen ist.",1,"Planung unter Unsicherheit heißt: Spielräume lassen und nachsteuern. Ein abgerissenes Haus lässt sich nicht zurückholen."],
+     ["Prognosen künftig ganz weglassen, weil sie sich am Ende ohnehin immer als falsch herausstellen.",0,"Ohne Vorausschätzung lässt sich nichts planen. Prognosen sind Wenn-dann-Rechnungen und müssen aktualisiert werden."],
+     ["Streng nach der Prognose von 2014 weiterplanen, weil Abweichungen in den Daten meist nur zufällig und kurzlebig sind.",0,"Mehr als zehn Jahre Wanderungsgewinn sind kein Zufall – der Plan muss das aufnehmen."],
+     ["Erst wieder planen, wenn die Einwohnerzahl über mehrere Jahre sicher und deutlich wächst.",0,"Leerstand, Alterung und Schulen verlangen jetzt Entscheidungen – Abwarten ist auch eine Entscheidung."]],k:["prog","leer"]},
+ {typ:"mc",tg:"sch,UK,3",q:"Von 34 Wohnhäusern, die 2014 im Allende-Viertel standen, stehen 2026 noch 23. Abgerissen wurde vor allem dort, wo der Leerstand hoch war – auch mitten im Viertel. Wie ist das im Vergleich zum Prinzip „von außen nach innen“ zu deuten?",
+  o:[["Der Rückbau folgte eher dem Leerstand (vermutlich auch den Eigentümern) als dem Prinzip „von außen nach innen“.",1,"Fachleute beobachteten schon 2010/2012: Leere Wohnungen liegen verstreut, und ganze Blöcke frei zu bekommen dauert. Plan und Wirklichkeit weichen ab."],
+     ["Der Plan wurde genau eingehalten: Zuerst verschwanden die Blöcke am Rand, danach die in der Mitte.",0,"Das Material sagt ausdrücklich: auch mitten im Viertel."],
+     ["Es wurde fast nichts abgerissen; die Häuser wurden überwiegend zu Seniorenwohnungen umgebaut.",0,"Elf von 34 Häusern sind verschwunden oder ersetzt – das ist ein Drittel."],
+     ["Abgerissen wurde nur dort, wo die Stadt zuvor neue Einfamilienhäuser genehmigt hatte.",0,"Am Horning entstanden Reihenhäuser, aber das erklärt nicht das Muster des Rückbaus."]],k:["leer","flaeche"]},
+ {typ:"multi",tg:"sch,UK,3",q:"Wer gewinnt, wer verliert beim Rückbau „von außen nach innen“? Welche Aussagen sind begründet? Wähle alle passenden.",
+  o:[["Die Stadt spart Kosten, wenn ganze Straßen und Leitungen wegfallen.",1,"Verteilter Abriss lässt die Netze teuer, weil sie für wenige Häuser weiterlaufen müssen."],["Mieter am Rand müssen umziehen – darunter viele Ältere.",1,"In Wittenberge war 2014 gut jede dritte Person 65 oder älter."],["Die Eigentümer der verbleibenden Blöcke gewinnen Mieter.",1,"Weniger Angebot im Viertel füllt die übrigen Wohnungen."],
+     ["Alle Bewohner profitieren gleichermaßen, niemand muss umziehen.",0,"Rückbau bedeutet Umzug für die Mieter der abgerissenen Blöcke."],["Die sanierten Altbauten der Innenstadt verlieren dadurch Mieter.",0,"Eher umgekehrt: Weniger Angebot am Rand stützt die Nachfrage im übrigen Bestand."]],k:["leer","alt","versorg"]},
+ {typ:"mc",tg:"sch,SK,3",q:"In Leinefelde wurde ein 180 m langer Plattenbau zu acht „Stadtvillen“ umgebaut; das kostete etwa so viel wie ein Neubau. Warum kann sich ein solcher Umbau für eine Stadt trotzdem lohnen?",
+  o:[["Er verringert die Zahl der Wohnungen (aus 150 werden 63), wertet den Bestand auf und braucht keine neue Fläche.",1,"Danach waren alle Wohnungen vermietet. Umbau verbindet Rückbau (weniger Wohnungen) mit Aufwertung und spart Fläche am Rand."],
+     ["Weil Umbauten im Stadtumbau Ost grundsätzlich vollständig von Bund und Land bezahlt werden.",0,"Davon steht nichts im Material. In Brandenburg z. B. gab es für Aufzüge zinsfreie Darlehen bis 85 % – keine vollständige Übernahme."],
+     ["Weil danach die Mieten auf Neubauniveau steigen dürfen und sich die Kosten so schnell decken.",0,"Davon steht nichts im Material. In Brandenburg z. B. darf die Miete wegen eines geförderten Aufzugs höchstens um 1 € je m² steigen."],
+     ["Weil umgebaute Häuser rechtlich nie wieder leer stehen dürfen und dauerhaft belegt werden.",0,"Eine solche Regel gibt es nicht. Entscheidend ist, ob die Wohnungen gefragt sind."]],k:["alt","fneu"]},
+ {typ:"mc",tg:"sch,HK,3",q:"Welcher Ratsbeschluss zum Rückbau ist prüfbar und zugleich durchdacht?",
+  o:[["Rückbau von rund 200 Wohnungen von außen nach innen bis 2030, jährlicher Leerstandsbericht; bei stabiler Einwohnerzahl erst Umbau prüfen.",1,"Menge, Prinzip, Frist, Kontrolle und eine Bedingung zum Nachsteuern – daran lässt sich später messen, ob der Beschluss umgesetzt wurde."],
+     ["Wir reißen ab, was nötig ist, sobald es die Lage erfordert, und entscheiden dann im Einzelfall jeweils neu über das weitere Vorgehen.",0,"Weder Menge noch Frist noch Ort: Niemand kann später prüfen, ob der Beschluss erfüllt ist."],
+     ["Der Leerstand muss in den kommenden Jahren deutlich sinken; die Verwaltung soll dafür geeignete Maßnahmen entwickeln und umsetzen.",0,"Ein Ziel ohne Maßnahme, Frist und Kontrolle – das Problem wird nur weitergereicht."],
+     ["Alle leeren Wohnungen werden bis 2027 abgerissen, unabhängig davon, in welchem Viertel sie liegen und wem die Häuser gehören.",0,"Prüfbar, aber nicht durchdacht: Verteilter Abriss zerreißt Viertel, und ohne die Eigentümer geht es nicht."]],k:["leer"]},
+ {typ:"mc",tg:"sch,TR,3",mat:MF45+T([["Kleinstadt Z","Wert"],["Fernverkehrshalt","ja"],["Leerstand Altstadt","30 %"],["Leerstand Plattenbaugebiet am Rand","20 %"],["Wanderungssaldo seit 2020","leicht positiv"],["Anteil 65+","33 %"]]),q:"Welche Strategie überträgt die Erfahrungen aus Wittenberge am besten auf Kleinstadt Z?",
+  o:[["Mitte stärken, am Rand umbauen statt pauschal abreißen und regelmäßig nachsteuern.",1,"Gleiches Muster wie Wittenberge: Lagevorteil an der Bahn, alternde Bevölkerung, unsichere Zuwanderung – also Spielräume lassen."],
+     ["Altstadt aufgeben und alle Kraft auf neue Eigenheime am Rand lenken, damit junge Familien kommen.",0,"Das verschiebt den Leerstand weiter nach innen und lässt die teure Altstadt verfallen."],
+     ["Das Plattenbaugebiet sofort ganz abreißen, weil Wanderungsgewinne erfahrungsgemäß nie halten.",0,"Wittenberge zeigt das Gegenteil: Der Zuzug hielt über zehn Jahre, die Stadt stoppte den Abriss."],
+     ["Nichts unternehmen, weil der leichte Wanderungsgewinn alle Probleme mit der Zeit von selbst löst.",0,"Der Sterbeüberschuss bei einem Drittel über 65 bleibt; ohne Umbau bleibt der Leerstand."]],k:["leer","alt","wand"]},
+ {typ:"mc",tg:"sch,ME,3",q:"Im Rat heißt es: „Probewohnen wirkt – rund 70 % der Probewohner bleiben. Also setzen wir ganz auf Zuzug.“ Welche Prüffrage brauchst du, bevor du daraus eine Strategie machst?",
+  o:[["Wie viele Menschen sind das absolut – bei rund 17 000 Einwohnern?",1,"Eine hohe Quote bei kleinen Zahlen ändert die Bilanz kaum. Erst die absolute Größe zeigt, ob Zuzug den Sterbeüberschuss ausgleichen kann."],
+     ["Kommen die Probewohner eher aus Berlin oder eher aus Hamburg in die Stadt?",0,"Interessant, aber für die Frage, ob Zuzug als Strategie trägt, nicht entscheidend."],
+     ["Wie viel Miete zahlen die Probewohner im Vergleich zu Hamburg und Berlin?",0,"Das erklärt vielleicht, warum sie kommen – nicht, ob es genug sind."],
+     ["Seit wann gibt es Probewohnen auch in anderen Bundesländern und Städten?",0,"Die Verbreitung des Modells sagt nichts über seine Wirkung in Wittenberge."]],k:["wand","bil"]},
+ {typ:"mc",tg:"sch,UK,4",q:"Welches Urteil zur Frage „Wie sollte Wittenberge mit Schrumpfung und Leerstand umgehen – und für wen?“ ist am besten aufgebaut?",
+  o:[["„Innen vor außen“ überzeugt mich (kompakt, kurze Wege für Ältere), sofern Wohnraum für Zuzug bleibt; verlieren würden Mieter am Rand.",1,"Urteil, Kriterien, Bedingung und „für wen“ – so ist ein abgewogenes Werturteil aufgebaut. Ein ebenso gut aufgebautes Urteil kann zu einem anderen Ergebnis kommen."],
+     ["Abriss ist schlecht, weil dabei Wohnungen verloren gehen, die jemand vielleicht noch braucht – und das will in der Stadt niemand.",0,"Eine Meinung mit nur einem Gesichtspunkt, ohne Beleg und ohne Abwägung."],
+     ["Die Stadt sollte einfach alles gleichzeitig tun: abreißen, neu bauen, sanieren, umbauen und überall für Zuzug werben.",0,"Kein Urteil, sondern eine Liste – Zielkonflikte (Geld, Fläche, Leerstand) werden übergangen."],
+     ["Zuzug ist die Lösung, weil 70 % der Probewohner bleiben; alle anderen Maßnahmen sind deshalb überflüssig.",0,"Einseitig und mit einer Zahl überdehnt; Alterung und Leerstand bleiben unbeachtet."]],k:["leer"]},
+ {typ:"mc",tg:"sch,SK,3",q:"Warum gewann die Innenstadt 2008–2013 Einwohner, während das Allende-Viertel verlor – obwohl beide Teilräume Leerstand hatten?",
+  o:[["Vermutlich zogen sanierte Altbauten Haushalte an, während der Rückbau am Rand das Angebot verringerte.",1,"Aufwertung der Mitte und Rückbau am Rand wirken zusammen – das ist der Kern von „innen vor außen“. Als Deutung kennzeichnen."],
+     ["In der Innenstadt wurden in diesen Jahren deutlich mehr Kinder geboren als im Plattenbauviertel.",0,"Mit Geburten lässt sich eine Verschiebung zwischen Vierteln kaum erklären; entscheidend sind Umzüge."],
+     ["Die Plattenbauten wurden in dieser Zeit alle an private Investoren verkauft und dann geräumt.",0,"Die Blöcke gehörten der Genossenschaft und der städtischen WGW – von einem Verkauf steht nichts im Material."],
+     ["In der Innenstadt lagen die Mieten deutlich höher, deshalb zog es dorthin mehr Menschen.",0,"Höhere Mieten würden eher abschrecken. Im Mittel lagen sie bei 4,50 €, im Jahnschulviertel bei 4,50–6,00 € je m² – kaum Unterschied."]],k:["einw","leer"]}
+ ]};
+
+/* Akte 5 */
+const A5={id:"a5",nr:5,t:"Comeback – für wen?",bez:"Stunde 4",ab:"2026-12-01",
+ intro:"Eine Arena, ein versprochenes Stadtviertel, viel öffentliches Geld: Du prüfst ein Großprojekt mit dem Leuchtturm-Check – Versprechen und Umsetzung, Mittel und Kontrolle, Nutzung, Wohnen, Nachbarviertel, Verkehr.",
+ merk:"Ein Großprojekt ist so gut wie seine Bedingungen: Was nicht mit Kriterium, Frist und Folge im Vertrag steht, entsteht oft nicht. Gebietserfolg in der Innenstadt heißt noch nicht, dass die Stadt für ihre Bewohner lebenswerter wird.",
+ N:[
+ {typ:"mc",tg:"gp,MK,2",mat:DD,q:"Welcher Anteil der Baukosten der Arena wurde öffentlich finanziert?",
+  o:[["rund 38 %",1,"324 : 863 ≈ 0,38. Mehr als ein Drittel kam aus öffentlichen Mitteln."],["rund 62 %",0,"Das ist der private Anteil (863 − 324 = 539 Mio. $)."],["rund 24 %",0,"Rechne nach: 324 von 863 ist deutlich mehr als ein Viertel."],["rund 86 %",0,"Verwechselt mit der Gesamtsumme von 863 Mio. $?"]],k:["foerd"]},
+ {typ:"mc",tg:"gp,MK,1",mat:DD,q:"Wie viele der angekündigten 686 Wohnungen waren 2021 fertig?",
+  o:[["keine",1,"2021 standen Arena, Firmenzentrale, Wirtschaftsfakultät und ein Bürogebäude – Wohnungen nicht."],["rund die Hälfte",0,"Lies 2021 genau: „Keine der 686 Wohnungen fertig.“"],["alle 686",0,"Die Wohnungen wurden 2023 in einem neuen Plan erneut versprochen."],["695",0,"695 ist die Zahl aus dem neuen Plan von 2023."]],k:["bau"]},
+ {typ:"mc",tg:"gp,SK,2",mat:DD,q:"Die Stadt verkaufte 2014 39 Grundstücke für je 1 $. Was bedeutet das?",
+  o:[["Die Stadt verzichtete auf Erlöse, um den Investor anzulocken – eine Form öffentlicher Förderung.",1,"Neben Steuergeld für die Arena ist der Grundstücksverkauf unter Wert ein zweiter Weg, auf dem öffentliche Mittel in das Projekt fließen."],
+     ["Die Grundstücke waren praktisch nichts wert, weil auf allen von ihnen hohe Altlasten aus der Industriezeit lagen.",0,"Altlasten nennt das Material nicht. Die Flächen liegen im Umfeld der geplanten Arena in der Innenstadt."],
+     ["Der Investor verpflichtete sich dafür, alle neuen Wohnungen bezahlbar zu vermieten.",0,"Die Bedingung von 2014 betraf Investitionen von 200 Mio. $ – nicht bezahlbare Wohnungen."],
+     ["Die Grundstücke blieben im Eigentum der Stadt und wurden nur verpachtet.",0,"Verkauft ist verkauft. Verpachtet wurde die Arena, nicht die Grundstücke."]],k:["foerd","boden"]},
+ {typ:"multi",tg:"gp,UK,2",mat:DD,q:"Rund ein Fünftel der Fläche der Teilviertel sind Parkplätze und Parkhäuser; an Spieltagen kostet das Parken bis 50 $. Welche zwei Kriterien des Leuchtturm-Checks betrifft der Flächenanteil am unmittelbarsten?",
+  o:[["Nutzung und Nachnutzung",1,"Parkflächen leben nur an Veranstaltungstagen – keine dauerhafte, gemischte Nutzung."],["Erreichbarkeit und Verkehr",1,"Viel Fläche für Autos – wer ohne Auto kommt, hat wenig davon."],["Bezahlbares Wohnen und Verdrängung",0,"Auf Parkplätzen wohnt niemand; das Kriterium greift hier nur mittelbar."],["Öffentliche Mittel und Kontrolle",0,"Mittelbar ja (2019 wurden Parkhäuser angerechnet); der Flächenanteil selbst betrifft Nutzung und Verkehr."]],k:["flaeche","modal"]},
+ {typ:"mc",tg:"gp,MK,1",mat:DD,q:"2019 galt das Investitionsziel von 200 Mio. $ als erreicht. Was wurde dabei unter anderem angerechnet?",
+  o:[["die Firmenzentrale von Little Caesars und zwei Parkhäuser",1,"So blieb die Steuergutschrift – obwohl kein Wohnviertel entstanden war."],["686 Wohnungen und ein Hotel an der Arena",0,"Wohnungen waren 2021 noch keine fertig; für das Hotel gab es Ende 2025 keinen Baubeginn."],["ein Stadtpark und ein Bürgerzentrum für das Viertel",0,"Solche Bauten nennt das Material nicht; angerechnet wurden Firmenzentrale und Parkhäuser."],["eine neue Grundschule und ein Ärztehaus für das Viertel",0,"Solche Bauten nennt das Material nicht."]],k:["foerd"]},
+ {typ:"mc",tg:"gp,MK,2",mat:DZ,q:"Greater Downtown gewann 2012–2022 29 % Einwohner; stadtweit sank die Zahl der Mittelschicht-Haushalte. Was zeigt der Vergleich?",
+  o:[["Die Innenstadt wächst als Insel, während die Stadt insgesamt Mittelschicht verliert.",1,"Rund 5 % der Fläche gewinnen, stadtweit sinkt die Zahl der Mittelschicht-Haushalte – ein Muster der Polarisierung und Fragmentierung."],
+     ["Ganz Detroit wächst wieder, angeführt von der Innenstadt und den neuen Firmen dort.",0,"Stadtweit sank die Mittelschicht – das spricht nicht für ein Wachstum der ganzen Stadt."],
+     ["Die Innenstadt verliert Einwohner, die Außenbezirke gewinnen die Mittelschicht.",0,"Umgekehrt: Greater Downtown wächst um 29 %."],
+     ["Die Mittelschicht zieht aus den Außenbezirken vor allem in die Innenstadt.",0,"Dafür bräuchte man Umzugsdaten. Die Zahlen zeigen nur Bestände, keine Wege."]],k:["einw","eink"]},
+ {typ:"mc",tg:"gp,MK,3",q:"Greater Downtown wuchs von 2012 bis 2022 um 29 % auf 22 600 Einwohner. Wie viele Einwohner waren es ungefähr 2012?",
+  o:[["rund 17 500",1,"22 600 : 1,29 ≈ 17 500. Der Ausgangswert ist 100 %, nicht der Endwert."],["rund 16 000",0,"Das wären 22 600 minus 29 % von 22 600 – du hast vom Endwert statt vom Ausgangswert gerechnet."],["rund 19 600",0,"Rechne nach: 19 600 · 1,29 ≈ 25 300, nicht 22 600."],["rund 29 000",0,"Die Einwohnerzahl ist gewachsen, 2012 muss sie also kleiner gewesen sein."]],k:["einw"]},
+ {typ:"mc",tg:"gp,HK,3",q:"Welche Auflage hätte der Stadtrat 2014 in den Vertrag schreiben sollen? Wähle die prüfbarste.",
+  o:[["Bis 2019 mindestens 300 Wohnungen fertig, davon 20 % bezahlbar – sonst zahlt der Investor den Marktwert der Grundstücke nach.",1,"Kriterium, Frist und Folge bei Verfehlen: Genau das fehlte 2014, als Investitionen jeder Art angerechnet wurden."],
+     ["Der Investor bemüht sich, in den nächsten Jahren möglichst viele Wohnungen zu bauen, auch bezahlbare, soweit es geht.",0,"„Bemühen“ ist nicht prüfbar – weder Zahl noch Frist noch Folge."],
+     ["Die Stadt hofft auf bezahlbare Wohnungen und prüft gelegentlich, wie weit der Investor mit seinen Bauplänen inzwischen gekommen ist.",0,"Kontrolle ohne Maßstab und ohne Folge ändert nichts."],
+     ["Der Investor muss Wohnungen bauen; wie viele und bis wann, legt er je nach der Lage auf dem Wohnungsmarkt selbst fest.",0,"Die Pflicht ist leer, wenn Menge und Frist beim Verpflichteten liegen."]],k:["foerd","bau"]},
+ {typ:"mc",tg:"gp,UK,3",mat:DZ,q:"Als „bezahlbar“ galten 2017 Mieten für Haushalte mit höchstens 80 % des mittleren Einkommens der Region. Was bedeutet das für viele Detroiter Haushalte?",
+  o:[["Die Region verdient mehr als die Stadt; auch „bezahlbare“ Mieten bleiben oft zu teuer.",1,"Für eine Einzelperson sind 50 % des regionalen Mittels rund 33 000 $ (Mystery-Karte), 80 % also rund 53 000 $ – mehr als der Detroiter Median von 39 938 $."],
+     ["Die Wohnungen sind für alle Detroiter günstig, weil 80 % ein sehr niedriger Wert ist.",0,"80 % eines hohen regionalen Mittels können für arme Stadthaushalte immer noch zu viel sein."],
+     ["Das mittlere Einkommen der Region liegt unter dem der Stadt Detroit selbst.",0,"Umgekehrt: Schon 80 % des regionalen Mittels liegen über dem Detroiter Median."],
+     ["Bezahlbare Wohnungen gehen nur an Haushalte, die über dem Median verdienen.",0,"Die Grenze ist eine Obergrenze – darunter dürfen alle einziehen."]],k:["eink","mietbel"]},
+ {typ:"mc",tg:"gp,HK,3",mat:DD,q:"2025 sind von 100 Gemeinwohl-Zusagen 50 nicht begonnen. Was sollte die Stadt bei künftigen Förderverträgen tun?",
+  o:[["Jede Zusage mit Frist versehen, jährlich öffentlich berichten und bei Verfehlen Förderung zurückhalten.",1,"Kriterium, Frist, Kontrolle und Folge machen Zusagen durchsetzbar. Ohne Folge bleibt eine Zusage ein Versprechen."],
+     ["Auf Gemeinwohl-Zusagen künftig ganz verzichten, weil Investoren sie erfahrungsgemäß ohnehin nicht einhalten.",0,"Damit gibt die Stadt jede Gegenleistung für ihre Förderung auf."],
+     ["Abwarten, bis der Investor die Zusagen nach und nach von sich aus erledigt hat.",0,"Zwei Jahre nach dem Beschluss ist die Hälfte nicht begonnen – Abwarten ändert daran nichts."],
+     ["Möglichst viele zusätzliche Zusagen vereinbaren, damit am Ende mehr davon erledigt werden.",0,"Mehr Zusagen ohne Durchsetzung erhöhen nur die Zahl der offenen Punkte."]],k:["foerd"]},
+ {typ:"order",tg:"gp,SK,2",q:"Ordne die Wirkungskette, mit der Befürworter ein Großprojekt in der Innenstadt begründen.",
+  o:["Die öffentliche Hand fördert das Projekt (Grundstücke, Steuern).","Ein Ankerprojekt wie eine Arena entsteht.","Besucher kommen, die Lage gewinnt an Wert.","Private investieren nach (Wohnungen, Läden, Büros).","Steuereinnahmen und Arbeitsplätze wachsen."],
+  fb:"Das ist die Hoffnung der Befürworter. Der Leuchtturm-Check prüft jeden Pfeil: Kam das Nachinvestment – und für wen?",k:["foerd","boden"]}
+ ],
+ E:[
+ {typ:"mc",tg:"gp,UK,4",mat:DD,q:"Welches Urteil zum District Detroit ist am besten aufgebaut?",
+  o:[["Für Firmen und Besucher ein Gewinn, für Wohnen und Nachbarviertel kaum – gemessen an 2014 bisher überwiegend verfehlt.",1,"Das Urteil unterscheidet Gruppen, nennt den Maßstab (Versprechen 2014) und bleibt vorläufig, weil 2026 noch gebaut wird. Ein ebenso gut aufgebautes Urteil kann zu einem anderen Ergebnis kommen."],
+     ["Ein Erfolg, denn die Arena ist gebaut, an Spieltagen voll, und die Straßenbahn fährt auf der Woodward Avenue.",0,"Ein Kriterium (gebaute Arena) ersetzt keine Abwägung – Wohnungen und Nachbarviertel fehlen."],
+     ["Ein Misserfolg, denn Großprojekte nützen grundsätzlich und überall nur den Investoren, nie der Stadt.",0,"Eine Verallgemeinerung ohne Beleg. Die Stadt hat z. B. ihren Haushalt saniert – das gehört in die Abwägung."],
+     ["Nicht beurteilbar, weil 2026 noch gebaut wird und deshalb überhaupt keine belastbaren Daten vorliegen.",0,"Zwölf Jahre nach dem Vertrag lassen sich Versprechen und Umsetzung sehr wohl vergleichen – mit Vorbehalt."]],k:["foerd"]},
+ {typ:"mc",tg:"gp,ME,3",mat:DD,q:"2023 werden 6 000 Dauerarbeitsplätze in Aussicht gestellt. Wie gehst du in einer Erörterung damit um?",
+  o:[["Als Prognose kennzeichnen und prüfen, ob eine Pflicht mit Folge vereinbart ist.",1,"Prognosen von Investoren sind interessengeleitet. Zählen kann nur, was zugesagt und kontrollierbar ist."],
+     ["Als Tatsache übernehmen, weil der Investor sie öffentlich genannt hat.",0,"Das Material sagt ausdrücklich: Prognose, keine Zusage."],
+     ["Ganz weglassen, weil Zahlen von Investoren nie etwas aussagen.",0,"Weglassen verschenkt ein Argument der Befürworter – richtig ist, es einzuordnen."],
+     ["Mit den Einwohnern von Greater Downtown verrechnen, um den Zuwachs je Kopf zu zeigen.",0,"Arbeitsplätze und Einwohner sind verschiedene Größen; wer dort arbeitet, wohnt nicht unbedingt dort."]],k:["apl","foerd"]},
+ {typ:"mc",tg:"gp,MK,3",q:"Im Zensusbezirk um die Arena gingen 2015–2020 206 Wohnungen verloren, das sind −12,6 %. Wie viele Wohnungen gab es dort ungefähr 2015?",
+  o:[["rund 1 600",1,"206 : 0,126 ≈ 1 630. Der Prozentwert bezieht sich auf den Ausgangsbestand."],["rund 2 600",0,"Rechne nach: 12,6 % von 2 600 wären rund 330 Wohnungen."],["rund 1 300",0,"12,6 % von 1 300 wären nur rund 160 Wohnungen."],["rund 900",0,"Dann hätte der Bezirk fast ein Viertel verloren, nicht 12,6 %."]],k:["bau"]},
+ {typ:"multi",tg:"gp,ME,3",mat:DZ,q:"Eine Schlagzeile: „Detroit ist zurück – die Innenstadt wächst um 29 %!“ Welche Prüffragen decken die Grenzen der Aussage auf? Wähle alle passenden.",
+  o:[["Welches Gebiet – und welcher Anteil der Stadt ist das?",1,"Greater Downtown umfasst rund 5 % der Stadtfläche."],["Wer zieht zu – und was ändert sich in den übrigen Vierteln?",1,"Wachstum einer Insel kann mit Verlusten anderswo einhergehen (Polarisierung)."],["Wie entwickeln sich Einkommen und Armut stadtweit?",1,"Mittelschicht-Haushalte stadtweit −5 700, Armutsquote 32,7 %."],
+     ["Wie viele Zuschauer besuchen die Arena im Jahr?",0,"Besucherzahlen sagen nichts über die Einwohnerentwicklung."],["In welchem Jahr wurde die Straßenbahn eröffnet?",0,"Für die Prüfung der Schlagzeile nicht entscheidend."]],k:["einw","eink"]},
+ {typ:"mc",tg:"gp,UK,3",mat:DD,q:"2025: Von 100 Gemeinwohl-Zusagen sind 50 nicht begonnen, 14 erledigt. Welches Kriterium betrifft das – und wie fällt der Befund aus?",
+  o:[["Öffentliche Mittel und Kontrolle: Die Kontrolle zeigt große Lücken – Befund eher negativ.",1,"Zusagen gegen Steuerförderung sind nur so viel wert wie ihre Umsetzung; zwei Jahre nach dem Beschluss ist die Hälfte nicht begonnen."],
+     ["Erreichbarkeit und Verkehr: Die Zusagen betreffen vor allem neue Parkhäuser – Befund positiv.",0,"Gemeinwohl-Zusagen sind Gegenleistungen für die Förderung, keine Verkehrsprojekte."],
+     ["Ausstrahlung in die Nachbarviertel: Die Viertel profitieren schon – Befund positiv.",0,"Mit 14 von 100 erledigten Zusagen ist das nicht belegt."],
+     ["Nutzung und Nachnutzung: Die Arena wird dauerhaft genutzt – Befund positiv.",0,"Das betrifft die Arena, nicht die Zusagen."]],k:["foerd"]},
+ {typ:"mc",tg:"gp,HK,4",mat:MF45+T([["Stadt Y: Vorhaben","Wert"],["Konzertarena mit Hotel auf einem innenstadtnahen Parkplatzgelände","geplant"],["öffentlicher Anteil an den Baukosten","40 %"],["versprochene Wohnungen","500"]]),q:"Welche Vertragsbedingung schützt Stadt Y am besten vor einem Ergebnis wie in Detroit?",
+  o:[["Förderung in Raten nach Baufortschritt der Wohnungen, mit Rückforderung bei verfehlter Frist.",1,"So hängt das öffentliche Geld an dem, was der Stadt wichtig ist – nicht an Investitionen jeder Art."],
+     ["Förderung vollständig vorab auszahlen, damit der Investor von Anfang an Planungssicherheit hat.",0,"Dann hat die Stadt kein Druckmittel mehr, wenn die Wohnungen ausbleiben."],
+     ["Verzicht auf jede Auflage, damit der Investor nicht abspringt.",0,"Detroit hatte eine Auflage, aber nur für Investitionen jeder Art. Ohne Auflage fehlt jedes Druckmittel."],
+     ["Parkhäuser und Büros werden als Ersatz für Wohnungen angerechnet.",0,"Diese Anrechnung ließ 2019 das Ziel „erreicht“ erscheinen, ohne dass Wohnungen entstanden."]],k:["foerd","bau"]},
+ {typ:"mc",tg:"gp,SK,2",q:"Neubau auf Parkplätzen und Brachen verdrängt niemanden direkt aus seiner Wohnung. Welches Risiko besteht für die Nachbarviertel trotzdem?",
+  o:[["Steigende Boden- und Mietpreise können Bewohner angrenzender Viertel indirekt verdrängen.",1,"Das beschreibt Neubaugentrifizierung (nach Davidson/Lees 2005): Aufwertung durch Neubau verändert die Umgebung."],
+     ["Neubau senkt die Mieten im Umfeld so stark, dass Vermieter ihre Häuser aufgeben.",0,"Neubau in begehrter Lage wirkt eher preissteigernd auf das Umfeld."],
+     ["Auf Brachen darf rechtlich nur Gewerbe entstehen, deshalb bleiben die Viertel leer.",0,"Brachen werden häufig für Wohnungen umgenutzt – das ist ja der Kern der Revitalisierung."],
+     ["Die Nachbarviertel verlieren Einwohner, weil der Neubau ihre Grundstücke direkt in Anspruch nimmt.",0,"Gebaut wird auf Parkplätzen und Brachen – direkte Inanspruchnahme ist gerade nicht der Mechanismus. Es geht um Preise und indirekte Verdrängung."]],k:["boden","preis","fluk"]},
+ {typ:"mc",tg:"gp,UK,3",mat:DZ,q:"Rund ein Drittel der Detroiterinnen und Detroiter hat kein Auto. Was folgt daraus für die Bewertung des District Detroit?",
+  o:[["Parkflächen richten sich an Autofahrende; für viele Detroiter zählen Bus und Bahn.",1,"Das Kriterium „Erreichbarkeit und Verkehr“ fragt: Wer kommt wie hin – und wem dient die Fläche?"],
+     ["Die Parkplätze sind für Detroit besonders wichtig, weil viele Menschen dort Auto fahren.",0,"Ein Drittel ohne Auto spricht eher gegen eine Ausrichtung auf Parkflächen."],
+     ["Der Verkehr spielt für die Bewertung eines Großprojekts in der Innenstadt keine Rolle.",0,"Erreichbarkeit ist eines der sechs Kriterien des Leuchtturm-Checks."],
+     ["Menschen ohne Auto leben vor allem in Greater Downtown und profitieren direkt.",0,"Dafür gibt das Material keinen Beleg."]],k:["pkw","oepnv","modal"]},
+ {typ:"mc",tg:"gp,SK,3",mat:DD,q:"Warum entstanden 2014–2021 vor allem Arena, Firmenzentrale und Parkhäuser, aber keine Wohnungen?",
+  o:[["Die Bedingung von 2014 verlangte Investitionen, aber keine Wohnungen.",1,"Was im Vertrag nicht als Pflicht steht, muss der Investor nicht bauen; Zentrale und Parkhäuser zählten, die Steuergutschrift blieb. Dazu kam: Laut Investoren lohnte sich Wohnungsbau ohne Förderung nicht."],
+     ["Der Stadtrat verbot 2014 ausdrücklich den Bau neuer Wohnungen in der Innenstadt.",0,"Im Gegenteil: Ein Wohnviertel war versprochen."],
+     ["In Greater Downtown gab es in diesen Jahren keine Nachfrage nach Wohnungen.",0,"Greater Downtown gewann 2012–2022 29 % Einwohner – Nachfrage war da."],
+     ["Die Insolvenz der Stadt stoppte 2019 alle privaten Wohnungsbauprojekte dort.",0,"Die Insolvenz war 2013; seit 2014 ist der Haushalt ausgeglichen."]],k:["foerd","bau"]},
+ {typ:"mc",tg:"gp,HK,3",q:"Die neue Bürgermeisterin wirbt mit „Block für Block, Viertel für Viertel“. Du berätst sie: Welche Maßnahme passt zu diesem Motto?",
+  o:[["Leere Grundstücke in Wohnvierteln an Nachbarn und kleine Träger geben.",1,"Viele kleine Schritte in den Wohnvierteln statt eines großen Projekts in der Innenstadt – das Gegenmodell zum Leuchtturm."],
+     ["Ein zweites Stadion in der Innenstadt mit hoher Steuerförderung bauen.",0,"Das wäre noch ein Leuchtturm – genau das Gegenteil des Mottos."],
+     ["Alle Förderung auf Greater Downtown konzentrieren, bis es dicht bebaut ist.",0,"Das verstärkt die Insel und lässt die übrigen Viertel außen vor."],
+     ["Die Parkplätze in der Innenstadt verdoppeln, damit mehr Besucher kommen.",0,"Mehr Parkfläche dient Besuchern, nicht den Vierteln, in denen die Menschen wohnen."]],k:["flaeche","oepnv"]}
+ ]};
 
 const AKTEN=[
 {id:"a1",nr:1,t:"Wer zieht wohin – und was ist lebenswert?",bez:"Stunde 1",ab:"2026-11-16",
@@ -312,8 +531,8 @@ const AKTEN=[
   o:[["„Die Docklands sind ökonomisch und ökologisch ein Erfolg, denn dort arbeiten heute über 100 000 Menschen auf früheren Brachen – das wiegt die sozialen Probleme in den Nachbarvierteln auf.“",0,"Behauptet ein Aufwiegen, ohne zu begründen, warum Arbeitsplätze schwerer wiegen – und die Zahl ist eine Eigenangabe des Eigentümers."],["„Die Docklands sind gescheitert: Poplar liegt 450 m von den Bürotürmen und gehört zu den 10 % am stärksten benachteiligten Gebieten Englands, und die Jobs gingen an Pendler.“",0,"Nur die soziale Seite, ohne Abwägung gegen ökonomische und ökologische Befunde und ohne offengelegte Gewichtung."],["„Ökonomisch ist der Umbau für London ein Erfolg (zweites Finanzzentrum), ökologisch ein Vorteil (Bauen auf Brachen statt auf der grünen Wiese). Sozial kaum: Die neuen Jobs gingen meist an Pendler, und neben Canary Wharf liegen einige der am stärksten benachteiligten Gebiete Englands. Weil ich soziale Gerechtigkeit stärker gewichte, halte ich die Revitalisierung insgesamt nur für eingeschränkt nachhaltig – mit der Einschränkung, dass die Daten keine einzelnen Haushalte verfolgen.“",1,"Urteil, Kriterien, Belege, offengelegte Gewichtung und Einschränkung – der Urteilsbaukasten vollständig."],["„Es kommt darauf an, wie man es sieht.“",0,"Das ist der Anfang einer Abwägung, kein Urteil."]],
   k:["apl","index"]}
  ]},
-{id:"a4",nr:4,t:"Wittenberge – der zweite Blick",bez:"Stunde 3",ab:"2026-11-23",soon:true},
-{id:"a5",nr:5,t:"Comeback – für wen?",bez:"Stunde 4",ab:"2026-11-30",soon:true},
+A4,
+A5,
 {id:"a6",nr:6,t:"Stadt X",bez:"Transfer vor der Klausur",ab:"2026-12-03",soon:true}
 ];
 
@@ -1146,14 +1365,14 @@ const today=new Date().toISOString().slice(0,10);
 const open=a=>!a.soon&&(S.unlock||today>=a.ab);
 const fmtD=d=>d.slice(8,10)+"."+d.slice(5,7)+".";
 const LV={N:"Normalo",E:"Experte"};
-const AL=a=>a.id==="mix"?"Mixtraining":a.id==="pt"?"Prozess-Training":a.id==="fk"?"Fehlerkiste":a.id.startsWith("af:")?"Auswerten":"Akte "+a.nr;
+const AL=a=>a.id==="mix"?"Mixtraining":a.id==="pt"?"Prozess-Training":a.id==="fk"?"Fehlerkiste":a.kom?a.kom:a.id.startsWith("af:")?"Auswerten":"Akte "+a.nr;
 const app=document.getElementById("app");
 const esc=s=>s;
 
 function head(){
  return '<h1>Stadtakten</h1><div class="sub">Indikatoren lesen · Prozesse erkennen · Erdkunde-LK Q2</div>'+
- '<div class="seg" role="group" aria-label="Stufe"><button class="'+(S.lvl==="N"?"on":"")+'" onclick="setLvl(\'N\')">Normalo</button><button class="'+(S.lvl==="E"?"on":"")+'" onclick="setLvl(\'E\')">Experte</button></div>'+
- '<div class="tabs"><button class="'+(S.tab==="akten"?"on":"")+'" onclick="go(\'akten\')">Fallakten</button><button class="'+(S.tab==="aus"?"on":"")+'" onclick="go(\'aus\')">Auswerten</button><button class="'+(S.tab==="lex"?"on":"")+'" onclick="go(\'lex\')">Indikatoren</button><button class="'+(S.tab==="sig"?"on":"")+'" onclick="go(\'sig\')">Prozesse</button></div>';
+ (S.tab==="kom"||(cur&&cur.kom)?'':'<div class="seg" role="group" aria-label="Stufe"><button class="'+(S.lvl==="N"?"on":"")+'" onclick="setLvl(\'N\')">Normalo</button><button class="'+(S.lvl==="E"?"on":"")+'" onclick="setLvl(\'E\')">Experte</button></div>')+
+ '<div class="tabs"><button class="'+(S.tab==="kom"?"on":"")+'" onclick="go(\'kom\')">Kompass</button><button class="'+(S.tab==="akten"?"on":"")+'" onclick="go(\'akten\')">Akten</button><button class="'+(S.tab==="aus"?"on":"")+'" onclick="go(\'aus\')">Auswerten</button><button class="'+(S.tab==="lex"?"on":"")+'" onclick="go(\'lex\')">Indikatoren</button><button class="'+(S.tab==="sig"?"on":"")+'" onclick="go(\'sig\')">Prozesse</button></div>';
 }
 function setLvl(l){S.lvl=l;save();if(cur)startAkte(cur.id);else render();}
 function go(t){S.tab=t;cur=null;render();window.scrollTo(0,0);}
@@ -1212,7 +1431,7 @@ function next(){if(cur.i<0)cur.t0=performance.now();cur.i++;if(cur.i>=cur.items.
 function showItem(){
  const it=cur.items[cur.i];cur.sel=it.typ==="order"?[]:it.typ==="multi"?new Set():null;cur.checked=false;
  cur.ord=it.o?shuffle(it.o):[];
- let h=head()+'<div class="card"><div class="lexhead"><span class="small">'+AL(cur.a)+' · '+LV[S.lvl]+'</span><span class="small">Aufgabe '+(cur.i+1)+' von '+cur.items.length+'</span></div>';
+ let h=head()+'<div class="card"><div class="lexhead"><span class="small">'+AL(cur.a)+(cur.a.kom?'':' · '+LV[S.lvl])+'</span><span class="small">Aufgabe '+(cur.i+1)+' von '+cur.items.length+'</span></div>';
  if(it.mat)h+='<div class="mat">'+it.mat+'</div>';
  if(it.typ==="spot"&&!it.svg){h+='<div class="mat"><img class="zoom" src="'+IMG[it.img]+'" alt="" onclick="zoomImg(\''+it.img+'\')"><div class="small">Tippen zum Vergrößern</div><div class="src">'+it.src+'</div></div>';}
  h+='<p style="font-weight:600;margin:10px 0 4px">'+it.q+'</p>';
@@ -1252,7 +1471,7 @@ function check(c){
   document.querySelectorAll("#ord .it").forEach(b=>{const k=+b.dataset.k;const pos=cur.sel.indexOf(k);const rightPos=cur.ord[k][1];b.classList.remove("placed");b.classList.add(pos===rightPos?"right":"wrong");b.querySelector(".n").textContent=rightPos+1;});
   const box=document.getElementById("ord");[...box.children].sort((x,y)=>cur.ord[+x.dataset.k][1]-cur.ord[+y.dataset.k][1]).forEach(e=>box.appendChild(e));
   msg=(ok?"Richtige Reihenfolge.":"Nicht ganz – die Nummern zeigen jetzt die richtige Reihenfolge.")+" "+it.fb;}
- cur.checked=true;if(ok)cur.r++;const sure=c!==0;errMark(it,ok&&sure);if(sure&&!ok)cur.sw=(cur.sw||0)+1;if(!sure&&ok)cur.ur=(cur.ur||0)+1;{const z=document.getElementById("chk0");if(z)z.remove();}
+ cur.checked=true;if(ok)cur.r++;const sure=c!==0;errMark(it,ok&&sure);if(cur.res)cur.res[cur.i]={ok:ok,sure:sure};if(sure&&!ok)cur.sw=(cur.sw||0)+1;if(!sure&&ok)cur.ur=(cur.ur||0)+1;{const z=document.getElementById("chk0");if(z)z.remove();}
  let f='<div class="fb '+(ok?'ok':'no')+'">'+msg+'</div>';
  if(sure&&!ok)f+='<div class="small" style="margin:6px 0"><b>Du warst dir sicher.</b> Genau solche Fehler merkt man sich nach dem Nachlesen besonders gut – lies die Begründung in Ruhe.</div>';
  if(!sure&&ok)f+='<div class="small" style="margin:6px 0">Richtig, aber unsicher – die Aufgabe kommt zur Sicherheit in deine Fehlerkiste.</div>';
@@ -1281,6 +1500,200 @@ function nb(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);l
 render();nb(app);
 const _r=render,_s=showItem,_f=finish,_i=showIntro,_l=showLex;
 render=function(){_r();nb(app);};showItem=function(){_s();nb(app);};finish=function(){_f();nb(app);};showIntro=function(){_i();nb(app);};showLex=function(id){_l(id);nb(document.getElementById('sheet'));};
+
+/* ========== Reihen-App: Kompass · Kurzcheck · Training · Mein Vorgehen · Unterrichtsfeedback (ab 25.11.2026) ==========
+   Generisch: liest die Reihenakte RA (eingesetzt vom Bauskript) und die Marken der Aufgaben (Thema, Können, Stufe 1–4).
+   Nichts wird übertragen außer dem freiwilligen, anonymen Unterrichtsfeedback. */
+const RA=/*REIHENAKTE*/{"schema": "reihenakte/1", "stand": "2026-11-25", "app": {"id": "stadtakten", "titel": "Stadtakten", "url": "https://bernd-d-brot.github.io/stadtakten/"}, "kurs": {"stufe": "Q2", "kurs": "Erdkunde-LK", "lehrkraft": "Herr Niem", "groesse": 15, "lehrkraft_dat": "Herrn Niem"}, "reihe": {"id": "q2lk-stadt-2026", "titel": "Die Stadt als lebenswerter Raum für alle?", "leitfrage": "Wer gewinnt und wer verliert, wenn sich Städte nach dem Ende der Industrie neu erfinden – und wer entscheidet darüber?", "klausur": "2026-12-07", "quelle": "Unterricht/Lebenswerte_Stadt_LK_Q2/Reihenplan.md"}, "stunden": [{"id": "I1", "datum": "2026-11-16", "titel": "Was macht eine Stadt lebenswert? (Bilder befragen, eigener Index)"}, {"id": "LZ1", "datum": "2026-11-19", "titel": "Lernzeit 1: Wittenberge in Zahlen, Shoreditch"}, {"id": "I2", "datum": "2026-11-20", "titel": "Docklands: Concept-Map und Expertenpuzzle"}, {"id": "I3", "datum": "2026-11-23", "titel": "Wittenberge: Planungsbüros und Stadtrat"}, {"id": "LZ2", "datum": "2026-11-23", "titel": "Lernzeit 2: Leserbrief bzw. Ölmühle"}, {"id": "I4", "datum": "2026-11-30", "titel": "Detroit: Mystery und Leuchtturm-Check"}, {"id": "LZ3", "datum": "2026-12-03", "titel": "Lernzeit 3: Klausurtraining im Abiturformat"}, {"id": "I5", "datum": "2026-12-04", "titel": "Drei Wege im Vergleich (Außenseiter, Leitbilder)"}], "skala": {"1": "nennen, ablesen", "2": "erklären", "3": "anwenden, übertragen", "4": "beurteilen"}, "themen": [{"id": "lq", "kurz": "Lebensqualität", "name": "Lebensqualität und Daten", "ab": "2026-11-16", "stunden": ["I1", "LZ1"], "ichkann": "Ich kann beurteilen, was Rankings, Wanderungs- und Einwohnerdaten über eine Stadt aussagen – und für wen.", "stufen": ["Ich kann Wanderungssaldo, Bevölkerungsbilanz und Ranking-Kategorien nennen und Werte ablesen.", "Ich kann erklären, warum eine Stadt trotz Zuzug schrumpft oder warum ein Ranking zu seinem Ergebnis kommt.", "Ich kann Daten einer unbekannten Stadt einordnen: Zählgrundlage, Bezugsgröße, Vergleichsraum.", "Ich kann beurteilen, für wen ein Ranking oder eine Statistik Lebensqualität abbildet und wo sie täuscht."], "karten": ["wand", "bil", "rank", "einw"], "prozesse": ["reurb", "suburb"], "fall": "f4", "rat": ["Fang mit den Indikatorkarten Wanderungssaldo und Bevölkerungsbilanz an und rechne eine Bilanz selbst nach.", "Übe die Datenkritik: Bei jeder Zahl fragst du nach Zählgrundlage, Gebiet und Bezugsgröße.", "Stufe 4 festigen: Formuliere zu jedem Ranking, für wen es misst – und für wen nicht."]}, {"id": "rev", "kurz": "Revitalisierung", "name": "Revitalisierung und Tertiärisierung", "ab": "2026-11-21", "stunden": ["I2", "LZ3"], "ichkann": "Ich kann erörtern, wie ehemalige Hafen- und Industrieflächen umgenutzt werden und wem das nützt.", "stufen": ["Ich kann Akteure, Instrumente und Phasen einer Revitalisierung nennen (z. B. LDDC, Unternehmenszone, neue Bahnlinien).", "Ich kann die Wirkungskette vom Niedergang des Hafens bis zur Bürostadt erklären.", "Ich kann das Muster der Revitalisierung auf einen anderen Raum übertragen.", "Ich kann Revitalisierung nach Kriterien nachhaltiger Stadtentwicklung erörtern und offenlegen, für wen ich urteile."], "karten": ["apl", "foerd", "sektor", "buero", "flaeche"], "prozesse": ["revit", "tert", "deind"], "fall": "f3", "rat": ["Lies die Prozesskarten Deindustrialisierung und Revitalisierung und ordne die Wirkungskette in Akte 3.", "Trenne bei jeder Erfolgszahl Gebietsebene und Personenebene: Wer arbeitet dort, wer wohnt dort?", "Stufe 4 festigen: Baue dein Urteil nach Dimensionen auf (ökonomisch, sozial, ökologisch) und nenne deinen Maßstab."]}, {"id": "sch", "kurz": "Schrumpfung", "name": "Schrumpfung und Stadtumbau", "ab": "2026-11-20", "stunden": ["LZ1", "I3", "LZ2"], "ichkann": "Ich kann Ursachen und Folgen von Schrumpfung erklären und Chancen und Risiken von Stadtumbaumaßnahmen erörtern.", "stufen": ["Ich kann natürlichen Saldo, Wanderung, Leerstand und Altersstruktur aus Diagrammen ablesen.", "Ich kann erklären, warum eine Stadt weiter schrumpft, auch wenn wieder Menschen zuziehen.", "Ich kann Stadtumbaumaßnahmen (Rückbau, Aufwertung der Mitte) einer anderen schrumpfenden Stadt zuordnen.", "Ich kann Chancen und Risiken von Stadtumbaumaßnahmen nach Kriterien erörtern und für Betroffene abwägen."], "karten": ["nat", "bil", "leer", "alt", "prog"], "prozesse": ["schrumpf"], "fall": "f1", "rat": ["Zeichne die Bevölkerungsbilanz aus natürlichem Saldo und Wanderung einmal selbst – das ist der Schlüssel.", "Verbinde Altersstruktur und Sterbeüberschuss zu einer Wirkungskette (Auswertungsfall Wittenberge).", "Stufe 4 festigen: Wäge Rückbau und Aufwertung für verschiedene Gruppen ab (Mieter, Eigentümer, Stadtkasse, Ältere)."]}, {"id": "gp", "kurz": "Großprojekte", "name": "Großprojekte und Leuchtturm-Check", "ab": "2026-12-01", "stunden": ["I4"], "ichkann": "Ich kann Umfang und Grenzen eines Großprojekts als Impuls für die Revitalisierung einer Innenstadt erörtern.", "stufen": ["Ich kann Großprojekte und ihre Versprechen nennen (Arbeitsplätze, Wohnungen, Investitionen).", "Ich kann erklären, wie ein Großprojekt weitere Investitionen anziehen soll – und warum das scheitern kann.", "Ich kann den Leuchtturm-Check auf ein unbekanntes Großprojekt oder Großereignis anwenden.", "Ich kann bewerten, für wen ein Großprojekt die Stadt lebenswerter macht, und prüfbare Auflagen formulieren."], "karten": ["foerd", "flaeche", "preis", "apl"], "prozesse": ["unter", "revit"], "fall": "", "rat": ["Lies die Impulskarten „Großprojekt“ und „Großereignis“ unter Prozesse und vergleiche Versprechen und Ergebnis.", "Prüfe ein Projekt Kriterium für Kriterium: Was wurde versprochen, was gebaut, wer profitiert?", "Stufe 4 festigen: Formuliere eine Auflage mit Kriterium, Frist und Folge bei Verfehlen."]}, {"id": "gen", "kurz": "Gentrifizierung", "name": "Gentrifizierung und Polarisierung", "ab": "2026-11-20", "stunden": ["LZ1", "I2"], "ichkann": "Ich kann Gentrifizierung von Aufwertung ohne Verdrängung unterscheiden und Polarisierung auf engem Raum erkennen.", "stufen": ["Ich kann die Phasen und typischen Signale der Gentrifizierung nennen.", "Ich kann erklären, wie Aufwertung zu Verdrängung führen kann und warum Sozialwohnungen bremsen.", "Ich kann an Indikatoren eines unbekannten Viertels erkennen, ob Gentrifizierung, Segregation oder Polarisierung vorliegt.", "Ich kann beurteilen, welche Daten eine Verdrängung tatsächlich belegen – und welche nur Aufwertung zeigen."], "karten": ["preis", "eink", "haush", "wform", "index"], "prozesse": ["gent", "pol", "segr"], "fall": "f2", "rat": ["Wiederhole die Phasen am Beispiel Shoreditch (Akte 2) und die Prozesskarte Gentrifizierung.", "Lerne die Abgrenzung: Gentrifizierung braucht Daten über Personen, nicht nur über das Gebiet.", "Stufe 4 festigen: Nenne zu jeder Behauptung „gentrifiziert“ den Beleg, der fehlt."]}, {"id": "lb", "kurz": "Leitbilder", "name": "Leitbilder und drei Wege im Vergleich", "ab": "2026-12-04", "stunden": ["I5"], "ichkann": "Ich kann Stadtentwicklungen Leitbildern zuordnen und die drei Wege der Reihe vergleichend bewerten.", "stufen": ["Ich kann städtebauliche Leitbilder nennen.", "Ich kann erklären, welches Leitbild hinter einer Maßnahme steckt.", "Ich kann eine unbekannte Stadt einem Entwicklungsweg und Leitbild zuordnen.", "Ich kann die drei Wege als Herausforderung und Chance zukünftiger Stadtplanung bewerten."], "karten": ["flaeche", "gruen"], "prozesse": ["unter", "revit", "schrumpf"], "fall": "", "rat": ["Ordne London, Wittenberge und Detroit je einem Entwicklungsweg zu und begründe in einem Satz.", "Verbinde jede Maßnahme der Reihe mit dem Leitbild, das dahintersteht.", "Stufe 4 festigen: Bewerte die drei Wege mit denselben Kriterien und lege deinen Maßstab offen."]}], "koennen": [{"id": "MK", "kurz": "Material", "name": "Material auswerten", "bereich": "MK", "ichkann": "Ich kann Karten, Diagramme und Tabellen genau auswerten: Werte, Zeiträume, Bezugsgrößen.", "stufen": ["Ich lese Werte richtig ab und nenne Einheit, Zeitraum und Raum.", "Ich beschreibe Veränderungen absolut und relativ und erkenne Auffälligkeiten.", "Ich verbinde mehrere Materialien und rechne selbst nach (Anteile, Veränderung in Prozent).", "Ich erkenne Grenzen eines Materials: Lücken, Zählwechsel, Achsen, Quelle."], "hilfe": ["Was zeigt das Material – Thema, Raum, Zeit, Quelle?", "Werte immer mit Einheit nennen.", "Veränderung absolut und in Prozent angeben.", "Auffälligkeiten, Brüche und Lücken benennen."], "rat": ["Arbeite Material-Aufgaben langsam: erst Achsen, Einheit und Zeitraum, dann die Werte.", "Rechne bei jeder Veränderung einmal selbst nach; Prozentangaben sind in der Klausur Pflicht.", "Du bist sicher im Auswerten – prüfe jetzt gezielt Zählgrundlagen und Achsen (Datenkritik)."]}, {"id": "SK", "kurz": "Erklären", "name": "Prozesse erklären", "bereich": "SK", "ichkann": "Ich kann Prozesse und Wirkungsketten mit Fachbegriffen erklären.", "stufen": ["Ich nenne Fachbegriffe und Phasen richtig.", "Ich erkläre Ursache und Folge in einer Kette (weil – dadurch – folglich).", "Ich erkläre Rückkopplungen und das Zusammenspiel mehrerer Faktoren.", "Ich gewichte Ursachen und begründe, welche den Ausschlag gibt."], "hilfe": ["Auslöser benennen.", "Mechanismus Schritt für Schritt (weil – dadurch – folglich).", "Fachbegriff einsetzen.", "Raumbezug: wo, wann, für wen?"], "rat": ["Nimm dir die Prozesskarten vor: Mechanismus und Wirkungsgefüge laut erklären.", "Übe Reihenfolge-Aufgaben: Sie trainieren genau die Wirkungsketten, die Aufgaben mit „erklären“ verlangen.", "Gewichte: Welche Ursache gibt den Ausschlag – und woran erkennst du das im Material?"]}, {"id": "UK", "kurz": "Beurteilen", "name": "Beurteilen und erörtern", "bereich": "UK", "ichkann": "Ich kann belegte Urteile fällen und meinen Maßstab offenlegen: Was ist gedeckt, für wen?", "stufen": ["Ich unterscheide, ob eine Aussage durch das Material gedeckt ist.", "Ich begründe eine Einschätzung mit Belegen aus dem Material.", "Ich wäge Pro und Contra nach Kriterien ab.", "Ich fälle ein abgewogenes Urteil, lege meinen Maßstab offen und sage, für wen es gilt."], "hilfe": ["Kriterien selbst wählen (z. B. ökonomisch, sozial, ökologisch).", "Pro und Contra je Kriterium mit Beleg.", "Gewichten: Was zählt für dich mehr – und warum?", "Urteil: für wen, unter welcher Bedingung?"], "rat": ["Übe zuerst „gedeckt oder nicht?“: Viele Klausurfehler sind Behauptungen ohne Beleg.", "Übe mit den Schreibaufgaben unter „Auswerten“ und hake die Checkliste ehrlich ab.", "Schärfe dein Urteil: Maßstab nennen, Gegenargument entkräften, Geltungsbereich angeben."]}, {"id": "TR", "kurz": "Übertragen", "name": "Auf neue Räume übertragen", "bereich": "SK/UK", "ichkann": "Ich kann Prozesse an Indikatorenbildern auch in unbekannten Räumen erkennen und abgrenzen.", "stufen": ["Ich erkenne einen Prozess, wenn sein typisches Muster vollständig vorliegt.", "Ich unterscheide ähnliche Prozesse an einem trennenden Indikator.", "Ich erkenne einen Prozess in einem neuen Raum, auch wenn Daten fehlen.", "Ich beurteile, welche Deutung die Daten eines neuen Raums am besten tragen."], "hilfe": ["Indikatorenbild lesen: Was steigt, was sinkt?", "Zwei bis drei Kandidaten nennen.", "Trennenden Indikator suchen („Nicht verwechseln mit“).", "Prüffrage des Prozesses stellen."], "rat": ["Mach das Prozess-Training: Es zeigt dir die Muster ohne Ortsnamen.", "Achte auf „Nicht verwechseln mit“ in den Prozesskarten – dort steht der trennende Indikator.", "Übe Modellfälle in Räumen, die du nicht kennst, und begründe, welche Daten dir noch fehlen."]}, {"id": "HK", "kurz": "Handeln", "name": "Lösungen entwickeln", "bereich": "HK", "ichkann": "Ich kann begründete, prüfbare Empfehlungen an Stadtrat oder Investor entwickeln.", "stufen": ["Ich nenne mögliche Maßnahmen.", "Ich begründe eine Maßnahme mit einem Problem aus dem Material.", "Ich formuliere eine prüfbare Empfehlung (Adressat, Kriterium, Frist).", "Ich wäge Zielkonflikte ab und sage, wer gewinnt und wer verliert."], "hilfe": ["Adressat: Wer soll handeln?", "Maßnahme mit Problem aus dem Material begründen.", "Prüfbar machen: Kriterium, Frist, Folge bei Verfehlen.", "Zielkonflikt nennen: Wer verliert?"], "rat": ["Verbinde jede Maßnahme mit einem konkreten Problem aus dem Material.", "Mach deine Empfehlung prüfbar: Was genau, bis wann, woran misst man den Erfolg?", "Benenne Zielkonflikte offen – das unterscheidet eine Empfehlung von einem Wunschzettel."]}, {"id": "ME", "kurz": "Denkstrategien", "name": "Denkstrategien nutzen", "bereich": "Meta", "ichkann": "Ich stelle die richtigen Prüffragen: Wer hat gezählt? Welches Gebiet? Gebiet oder Person? Für wen?", "stufen": ["Ich kenne die Prüffragen der Reihe.", "Ich stelle sie, wenn die Aufgabe mich darauf stößt.", "Ich stelle sie selbst, bevor ich eine Folgerung ziehe.", "Ich wechsle bewusst den Maßstab (Quartier – Stadt – Welt) und die Perspektive."], "hilfe": ["Wer hat gezählt, wann, wie?", "Welches Gebiet – und passt es zur Frage?", "Gebietsebene oder Personenebene?", "Für wen gilt die Aussage – und für wen nicht?"], "rat": ["Schreib dir die vier Prüffragen auf eine Karte und lege sie beim Üben neben dich.", "Bevor du prüfst: eine Prüffrage im Kopf stellen – dann erst die Antwort wählen.", "Wechsle in jeder Schreibaufgabe einmal bewusst den Maßstab oder die Perspektive."]}], "kurzcheck": {"aufgaben": 6, "linse": "koennen", "hinweis": "Je Können-Achse eine Aufgabe auf der Stufe, die du dir gibst."}, "training": {"stationen": 3, "aufgaben": 6, "prio": ["UK", "MK", "SK", "TR", "HK", "ME"]}, "meta": {"fragen": [{"id": "zuerst", "q": "Was hast du beim Training zuerst gemacht, wenn eine Aufgabe schwer war?", "o": ["Material genauer angesehen", "Indikator- oder Prozesskarte nachgeschlagen", "Antworten ausgeschlossen", "geraten", "eine Prüffrage gestellt"]}, {"id": "half", "q": "Welche Strategie hat dir am meisten geholfen?", "o": ["Werte nachrechnen", "Gebiet und Person trennen", "Wirkungskette aufschreiben", "trennenden Indikator suchen", "Begründung der Rückmeldung lesen"]}, {"id": "klausur", "q": "Was machst du in der Klausur anders?", "frei": true}], "plus": {"id": "plan", "q": "Deine Klausurstrategie in drei Schritten (für dich, bleibt auf dem Handy):", "frei": true, "vorschlag": "z. B. 1. Operatoren markieren · 2. Material mit Prüffragen lesen · 3. Gliederung vor dem Schreiben"}}, "feedback": {"von": "2026-12-04", "bis": "2026-12-13", "rueckkanal": "2026-12-14", "url": "", "achsen": [{"id": "ver", "kurz": "Verständlichkeit", "s": "Erklärungen und Arbeitsaufträge waren verständlich."}, {"id": "mat", "kurz": "Material", "s": "Das Material (Karten, Daten, Texte) hat mir beim Verstehen geholfen."}, {"id": "den", "kurz": "Denkaufgaben", "s": "Die Methoden (z. B. Mystery, Planspiel, Concept-Map) haben mich zum Nachdenken gebracht."}, {"id": "tem", "kurz": "Tempo", "s": "Das Tempo passte für mich."}, {"id": "zus", "kurz": "Zusammenarbeit", "s": "Die Zusammenarbeit in den Gruppen hat gut funktioniert."}, {"id": "lzt", "kurz": "Lernzeit", "s": "Lernzeit und Lernplan haben mir beim Lernen geholfen."}], "skala": ["trifft nicht zu", "eher nicht", "eher schon", "trifft zu"], "stunde": "Welche Stunde hat dir am meisten gebracht?", "offen": ["Was soll Herr Niem in der nächsten Reihe beibehalten?", "Was soll er ändern – und wie?"], "kurscode": true}, "marken": {"a1N0": "lq,MK,2", "a1N1": "lq,ME,1", "a1N2": "lq,MK,1", "a1N3": "lq,UK,2", "a1N4": "lq,TR,3", "a1N5": "lq,MK,2", "a1N6": "lq,MK,2", "a1N7": "lq,MK,1", "a1N8": "lq,SK,2", "a1N9": "lq,UK,2", "a1N10": "lq,ME,2", "a1E0": "lq,SK,3", "a1E1": "lq,UK,3", "a1E2": "lq,ME,3", "a1E3": "lq,MK,4", "a1E4": "lq,ME,4", "a1E5": "lq,UK,3", "a1E6": "lq,SK,2", "a1E7": "lq,MK,3", "a1E8": "lq,UK,4", "a1E9": "lq,UK,3", "a1E10": "lq,UK,4", "a2N0": "sch,MK,1", "a2N1": "sch,MK,1", "a2N2": "sch,SK,2", "a2N3": "sch,MK,1", "a2N4": "sch,MK,2", "a2N5": "gen,SK,2", "a2N6": "sch,MK,1", "a2N7": "sch,SK,3", "a2N8": "sch,MK,1", "a2N9": "sch,MK,2", "a2N10": "gen,SK,2", "a2N11": "sch,SK,2", "a2E0": "sch,ME,3", "a2E1": "sch,UK,4", "a2E2": "sch,SK,3", "a2E3": "sch,ME,3", "a2E4": "gen,UK,3", "a2E5": "gen,MK,2", "a2E6": "gen,MK,2", "a2E7": "sch,MK,3", "a2E8": "sch,UK,3", "a2E9": "gen,ME,4", "a3N0": "rev,SK,2", "a3N1": "rev,MK,1", "a3N2": "rev,SK,2", "a3N3": "rev,MK,1", "a3N4": "rev,MK,2", "a3N5": "gen,MK,1", "a3N6": "rev,SK,1", "a3N7": "rev,MK,2", "a3N8": "rev,TR,3", "a3N9": "gen,MK,2", "a3N10": "gen,MK,2", "a3E0": "rev,ME,3", "a3E1": "rev,MK,3", "a3E2": "rev,UK,3", "a3E3": "rev,ME,3", "a3E4": "gen,MK,3", "a3E5": "gp,TR,4", "a3E6": "rev,UK,4", "a3E7": "rev,UK,4", "a3E8": "rev,UK,4", "a3E9": "rev,MK,3", "a3E10": "rev,SK,3", "f4s0": "lq,MK,1", "f4s1": "lq,SK,2", "f4s2": "lq,UK,3", "f6s0": "lq,TR,2", "f6s1": "lq,MK,1", "f6s2": "lq,TR,3", "f6s3": "lq,ME,3", "f5s0": "gen,TR,2", "f5s1": "gen,TR,3", "f5s2": "gen,MK,2", "f5s3": "gen,HK,4", "f1s0": "sch,MK,2", "f1s1": "sch,SK,2", "f1s2": "sch,SK,3", "f1s3": "sch,UK,4", "f2s0": "gen,MK,1", "f2s1": "gen,SK,3", "f2s2": "gen,ME,3", "f3s0": "rev,SK,1", "f3s1": "rev,MK,2", "f3s2": "rev,UK,4", "c0": "gen,TR,3", "c1": "lq,TR,2", "c2": "lq,TR,3", "c3": "sch,TR,3", "c4": "rev,TR,3", "c5": "rev,UK,4", "c6": "gen,TR,3", "c7": "gen,TR,3", "c8": "gen,MK,2", "c9": "rev,TR,3", "c10": "gen,ME,3"}, "prozessthema": {"suburb": "lq", "reurb": "lq", "schrumpf": "sch", "deind": "rev", "tert": "rev", "digi": "rev", "revit": "rev", "gent": "gen", "newbuild": "gen", "segr": "gen", "pol": "gen", "unter": "gp"}}/*ENDE*/;
+const KKEY=RA.app.id+"_kompass";
+let K={hist:[],sel:{th:{},kn:{}},check:null,meta:[],fb:null,lens:"kn",seen:false};
+try{Object.assign(K,JSON.parse(localStorage.getItem(KKEY)||"{}"));}catch(e){}
+function ksave(){try{localStorage.setItem(KKEY,JSON.stringify(K));}catch(e){}}
+const escK=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KN=RA.koennen,TH=RA.themen;
+const thOpen=t=>S.unlock||today>=t.ab;
+const axesOf=l=>l==="th"?TH.map(t=>thOpen(t)?Object.assign({lock:false},t):Object.assign({},t,{lock:true,kurz:"neu ab "+fmtD(t.ab),name:"Weiteres Thema der Reihe"})):KN.map(k=>Object.assign({lock:false},k));
+const lvlTxt=["","nennen","erklären","übertragen","beurteilen"];
+
+/* --- Marken an die Aufgaben hängen --- */
+(function(){const M=RA.marken||{};const set=(it,v)=>{if(!v||!it)return;const p=v.split(",");it.th=p[0];it.kn=p[1];it.st=+p[2];};
+ AKTEN.forEach(a=>["N","E"].forEach(l=>(a[l]||[]).forEach((it,i)=>set(it,M[a.id+l+i]||it.tg))));
+ AF.forEach(f=>f.steps.forEach((s,i)=>set(s,M[f.id+"s"+i])));
+ if(typeof CASES!=="undefined")CASES.forEach((c,i)=>set(c,M["c"+i]));})();
+if(typeof ptAuto==="function"){const _pa=ptAuto;ptAuto=function(p){const it=_pa(p);it.th=(RA.prozessthema||{})[p.id];it.kn="TR";it.st=3;return it;};}
+function komPool(){const L=[],seen={};const add=it=>{if(!it.kn)return;const k=ikey(it);if(seen[k])return;seen[k]=1;L.push(it);};
+ AKTEN.filter(x=>open(x)).forEach(a=>["N","E"].forEach(l=>(a[l]||[]).forEach(add)));
+ AF.filter(afOpen).forEach(f=>afItems(f).forEach(add));
+ if(typeof ptPool==="function")ptPool().forEach(add);return L;}
+
+/* --- Netz (SVG) --- */
+const SER={start:{st:"#8a8983",fill:"none",dash:"6 5",w:2},now:{st:"#185FA5",fill:"rgba(24,95,165,.20)",w:2.5},check:{st:"#D85A30",fill:"none",dash:"2 5",w:2.5},
+ klasse:{st:"#185FA5",fill:"rgba(24,95,165,.22)",w:3},vor:{st:"#8a8983",fill:"none",dash:"6 5",w:2}};
+function spider(axes,series,opt){opt=opt||{};const W=520,H=330,cx=260,cy=162,R=100,n=axes.length;
+ const P=(i,v)=>{const a=-Math.PI/2+2*Math.PI*i/n;return [cx+R*v/4*Math.cos(a),cy+R*v/4*Math.sin(a)];};
+ let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="max-width:480px;display:block;margin:0 auto;color:var(--tx)" role="img" aria-label="'+escK(opt.label||"Netz")+'"><style>.sl{font:19px sans-serif;fill:currentColor}.sn{font:15px sans-serif;fill:currentColor;opacity:.6}</style>';
+ for(let r=1;r<=4;r++)s+='<polygon points="'+axes.map((x,i)=>P(i,r).map(v=>v.toFixed(1)).join(",")).join(" ")+'" fill="none" stroke="currentColor" stroke-opacity="'+(r===4?.35:.13)+'"/>';
+ axes.forEach((x,i)=>{const e=P(i,4);s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+e[0].toFixed(1)+'" y2="'+e[1].toFixed(1)+'" stroke="currentColor" stroke-opacity="'+(x.lock?.12:.25)+'"'+(x.lock?' stroke-dasharray="3 4"':'')+'/>';
+  const l=P(i,4.95),c=Math.cos(-Math.PI/2+2*Math.PI*i/n);const an=Math.abs(c)<.25?"middle":c>0?"start":"end";
+  s+='<text class="sl" x="'+l[0].toFixed(1)+'" y="'+(l[1]+5).toFixed(1)+'" text-anchor="'+an+'"'+(x.lock?' opacity=".45"':'')+'>'+escK(x.kurz)+'</text>';
+  });
+ [1,2,3,4].forEach(r=>{const p=P(0,r);s+='<text class="sn" x="'+(p[0]+5)+'" y="'+(p[1]+4)+'">'+r+'</text>';});
+ series.forEach(se=>{const st=SER[se.cls];const pts=[];axes.forEach((x,i)=>{const v=se.v&&se.v[x.id];if(!x.lock&&v)pts.push(P(i,v));});
+  if(pts.length>=3)s+='<polygon points="'+pts.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" ")+'" fill="'+st.fill+'" stroke="'+st.st+'" stroke-width="'+st.w+'"'+(st.dash?' stroke-dasharray="'+st.dash+'"':'')+' stroke-linejoin="round"/>';
+  pts.forEach(p=>{s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="'+(se.cls==="now"||se.cls==="klasse"?5:3.5)+'" fill="'+st.st+'"/>';});});
+ if(opt.tap)axes.forEach((x,i)=>{if(x.lock)return;for(let r=1;r<=4;r++){const p=P(i,r);s+='<circle cx="'+p[0].toFixed(1)+'" cy="'+p[1].toFixed(1)+'" r="12" fill="transparent" style="cursor:pointer" onclick="komSet(\''+opt.tap+'\',\''+x.id+'\','+r+')"><title>'+escK(x.kurz)+': '+r+'</title></circle>';}});
+ return s+'</svg>';}
+function komLeg(items){return '<div class="small" style="text-align:center;margin-top:2px">'+items.map(i=>{const st=SER[i[0]];return '<span style="white-space:nowrap;margin:0 6px"><svg width="22" height="10"><line x1="1" y1="5" x2="21" y2="5" stroke="'+st.st+'" stroke-width="3"'+(st.dash?' stroke-dasharray="'+st.dash+'"':'')+'/></svg> '+i[1]+'</span>';}).join(" ")+'</div>';}
+
+/* --- Zustand der Einschätzung --- */
+const lastH=()=>K.hist[K.hist.length-1]||null,firstH=()=>K.hist[0]||null;
+function eff(kn){const h=lastH();let v=(h&&h.kn[kn])||K.sel.kn[kn]||0;if(K.check&&K.check.d>=(h?h.d:"")&&K.check.lv[kn]&&K.check.lv[kn]<v)v=K.check.lv[kn];return v;}
+function effTh(t){const h=lastH();let v=(h&&h.th[t])||K.sel.th[t]||0;if(K.check&&K.check.thMiss&&K.check.thMiss[t]&&v>=3)v=v-1;return v;}
+function komSet(l,id,v){K.sel[l][id]=v;ksave();komRender(true);}
+function komLens(l){K.lens=l;ksave();komRender(true);}
+function selDone(l){return axesOf(l).filter(x=>!x.lock).every(x=>K.sel[l][x.id]);}
+function komSave(){const h={d:today,th:Object.assign({},K.sel.th),kn:Object.assign({},K.sel.kn)};
+ if(lastH()&&lastH().d===today)K.hist[K.hist.length-1]=h;else K.hist.push(h);K.seen=true;ksave();komRender();window.scrollTo(0,0);}
+
+/* --- Seite Kompass --- */
+function komRender(keep){const y=window.scrollY;let h=head();const l=K.lens,ax=axesOf(l),f=firstH(),L=lastH();
+ const left=dayDiff(today,RA.reihe.klausur);
+ h+='<p class="muted">Dein Klausurkompass: Schätz dich ein, prüf dich kurz, dann sagt dir die App, womit du anfängst. Dauert 2 Minuten, bleibt auf deinem Handy, nichts wird bewertet.</p>';
+ h+='<div class="card"><div class="lexhead"><h2>'+(L?'Dein Netz':'Wo stehst du?')+'</h2><span class="small">'+(left>=0?(left===0?'Klausur heute':'noch '+left+' Tage'):'')+'</span></div>'+
+  '<div class="seg" role="group" aria-label="Blick" style="margin:6px 0 4px"><button class="'+(l==="kn"?"on":"")+'" onclick="komLens(\'kn\')">Können</button><button class="'+(l==="th"?"on":"")+'" onclick="komLens(\'th\')">Themen</button></div>'+
+  '<div class="small" style="text-align:center">1 nennen · 2 erklären · 3 übertragen · 4 beurteilen – tippe aufs Netz oder unten</div>'+
+  spider(ax,[f&&f!==L?{cls:"start",v:f[l]}:null,{cls:"now",v:K.sel[l]},K.check&&l==="kn"?{cls:"check",v:K.check.lv}:null].filter(Boolean),{tap:l,label:"Selbsteinschätzung "+(l==="kn"?"Können":"Themen")})+
+  komLeg([["now","jetzt"]].concat(f&&f!==L?[["start","Start "+fmtD(f.d)]]:[]).concat(K.check&&l==="kn"?[["check","Kurzcheck"]]:[]));
+ ax.forEach(x=>{const v=K.sel[l][x.id]||0;
+  h+='<div style="margin:12px 0 0'+(x.lock?';opacity:.5':'')+'"><div class="lexhead"><b style="font-size:15px">'+escK(x.name)+'</b>'+(x.lock?'<span class="small">ab '+fmtD(x.ab)+'</span>':'')+'</div>'+
+  (x.lock?'<div class="small">Kommt dazu, sobald das Thema im Unterricht dran war.</div>':
+  '<div class="seg" role="group" aria-label="'+escK(x.name)+'" style="margin-top:4px">'+[1,2,3,4].map(r=>'<button class="'+(v===r?"on":"")+'" onclick="komSet(\''+l+'\',\''+x.id+'\','+r+')">'+r+'</button>').join("")+'</div>'+
+  '<div class="small" style="margin-top:4px">'+(v?'<b>'+v+' – '+lvlTxt[v]+':</b> '+escK(x.stufen[v-1]):escK(x.ichkann))+'</div>')+'</div>';});
+ const both=selDone("kn")&&selDone("th");
+ h+='<div class="row" style="margin-top:14px">'+(both?'<button class="pri" onclick="komSave()">Einschätzung speichern</button>':'<span class="small">'+(selDone(l)?'Jetzt noch den anderen Blick („'+(l==="kn"?"Themen":"Können")+'“) einschätzen.':'Schätz jede Zeile ein.')+'</span>')+'</div></div>';
+ if(L){
+  h+=checkCard()+planCardK()+metaCard();
+ }
+ h+=fbCard();
+ app.innerHTML=h;nb(app);if(keep)window.scrollTo(0,y);}
+
+function checkCard(){const c=K.check,L=lastH();
+ if(!c||c.d<L.d)return '<div class="card" style="background:var(--soft)"><div class="lexhead"><b>Kurzcheck</b><span class="small">'+KN.length+' Aufgaben · 3 Min.</span></div><div class="small" style="margin:6px 0">Selbsteinschätzung ohne Beleg ist Bauchgefühl. Je Können-Achse kommt eine Aufgabe auf der Stufe, die du dir gegeben hast.</div><div class="row"><button class="pri" onclick="startCheck()">Kurzcheck starten</button></div></div>';
+ let h='<div class="card"><div class="lexhead"><b>Abgleich mit dem Kurzcheck</b><span class="small">'+fmtD(c.d)+'</span></div>';
+ KN.forEach(k=>{const r=c.res[k.id];if(!r)return;const s=L.kn[k.id];
+  h+='<div style="margin:6px 0;font-size:14.5px"><b>'+k.kurz+'</b> – '+(r.ok&&r.sure?'<span style="color:var(--ok)">bestätigt</span> (Stufe '+r.st+')':r.ok?'<span style="color:var(--ok)">richtig</span>, aber unsicher – knapp bestätigt':'Du schätzt dich auf '+s+', der Check sagt eher <b>'+c.lv[k.id]+'</b>.')+'</div>';});
+ return h+'<div class="row"><button onclick="startCheck()">Check wiederholen</button></div></div>';}
+
+function weakest(){const pr=(RA.training&&RA.training.prio)||KN.map(k=>k.id);
+ const kn=KN.map(k=>k.id).sort((a,b)=>eff(a)-eff(b)||pr.indexOf(a)-pr.indexOf(b));
+ const P=komPool();const th=TH.filter(t=>thOpen(t)&&P.some(it=>it.th===t.id)).map(t=>t.id).sort((a,b)=>effTh(a)-effTh(b));return {kn:kn,th:th};}
+const tier=v=>v<=2?0:v===3?1:2;
+function planCardK(){const w=weakest(),k=KN.find(x=>x.id===w.kn[0]),t=TH.find(x=>x.id===w.th[0]);if(!k)return '';
+ const ek=eff(k.id),et=t?effTh(t.id):0;const all4=ek>=4&&et>=4;
+ let h='<div class="card"><div class="lexhead"><h2>Dein Trainingsplan</h2><span class="small">3 Stationen · je ≤ 10 Min.</span></div>';
+ if(all4)return h+'<p class="muted">Du schätzt dich überall auf Stufe 4. Dann prüf das unter Klausurbedingungen: Mixtraining als Experte und eine Schreibaufgabe unter „Auswerten“ – mit ehrlich abgehakter Checkliste.</p><div class="row"><button class="pri" onclick="S.lvl=\'E\';save();startAkte(\'mix\')">Mixtraining als Experte</button><button onclick="go(\'aus\')">Zu den Schreibaufgaben</button></div></div>';
+ h+='<div class="merk" style="margin-top:8px"><b>Beratung:</b> '+escK(k.rat[tier(ek)])+(t?' '+escK(t.rat[tier(et)]):'')+'</div>';
+ h+=station(1,'Üben: '+k.name,'Aufgaben auf Stufe '+Math.min(4,ek+1)+(ek<4?' – eine über deiner jetzigen':'')+'.','startTrain(\'kn\',\''+k.id+'\')');
+ h+='<div style="display:flex;gap:10px;margin:12px 0"><div class="nr" style="flex:0 0 32px;height:32px;border-radius:16px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:600">2</div><div style="flex:1"><b>Nachschlagen: So gehst du vor</b><ol style="margin:4px 0 0;padding-left:20px;font-size:14px">'+k.hilfe.map(x=>'<li>'+escK(x)+'</li>').join("")+'</ol>'+
+  (t?'<div class="small" style="margin-top:6px">Karten zu „'+escK(t.name)+'“:</div><div>'+t.karten.map(chip).join("")+(t.prozesse||[]).map(id=>{const p=PROC.find(x=>x.id===id);return p&&(typeof popen!=="function"||popen(p))?'<span class="chip" onclick="showProc(\''+id+'\')">'+p.t+'</span>':'';}).join("")+'</div>':'')+
+  (t&&t.fall&&AF.find(f=>f.id===t.fall&&afOpen(f))?'<div class="row"><button onclick="startAkte(\'af:'+t.fall+'\')">Auswertungsfall: '+escK(AF.find(f=>f.id===t.fall).t)+'</button></div>':'')+'</div></div>';
+ if(t&&((RA.training&&RA.training.stationen)||3)>=3)h+=station(3,'Üben: '+t.name,'Gemischte Aufgaben zu deinem schwächsten Thema.','startTrain(\'th\',\''+t.id+'\')');
+ const k2=KN.find(x=>x.id===w.kn[1]);if(k2)h+='<div class="small" style="margin-top:8px">Danach: '+escK(k2.name)+' (Stufe '+eff(k2.id)+'). Wenn du fertig bist: neu einschätzen – dein Netz wächst mit.</div>';
+ return h+'<div class="row"><button onclick="komReset()">Neu einschätzen</button></div></div>';}
+function station(n,t,d,on){return '<div style="display:flex;gap:10px;margin:12px 0"><div class="nr" style="flex:0 0 32px;height:32px;border-radius:16px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-weight:600">'+n+'</div><div style="flex:1"><b>'+escK(t)+'</b><div class="small">'+escK(d)+'</div><div class="row" style="margin-top:6px"><button class="pri" onclick="'+on+'">Los ('+(RA.training.aufgaben||6)+' Aufgaben)</button></div></div></div>';}
+function komReset(){const L=lastH();if(L){K.sel={th:Object.assign({},L.th),kn:Object.assign({},L.kn)};}ksave();window.scrollTo(0,0);komRender();}
+
+/* --- Läufe: Kurzcheck und Training --- */
+function pickBy(pool,f,n){return shuffle(pool.filter(f)).map(p=>p[0]).slice(0,n);}
+function startCheck(){const pool=komPool(),L=lastH(),used={},items=[],meta=[];
+ KN.forEach(k=>{const want=L.kn[k.id]||2;let c=pool.filter(it=>it.kn===k.id&&!items.includes(it));if(!c.length)return;
+  const dist=it=>Math.abs(it.st-want)*2+(it.st>want?1:0)+(used[it.th]||0)*0.6+Math.random()*0.5;
+  c.sort((a,b)=>dist(a)-dist(b));const it=c[0];items.push(it);used[it.th]=(used[it.th]||0)+1;meta.push({kn:k.id,st:it.st,want:want,th:it.th});});
+ cur={id:"kc",kom:"check",a:{id:"kc",nr:"K",kom:"Kurzcheck",t:"Kurzcheck",bez:"je Können-Achse eine Aufgabe",intro:"Je Achse kommt eine Aufgabe auf der Stufe, die du dir gegeben hast. Sag ehrlich, ob du dir sicher bist – das zählt für den Abgleich.",merk:""},items:items,meta:meta,res:[],i:-1,r:0,t0:0};
+ komIntro();}
+function startTrain(l,id){const pool=komPool(),n=(RA.training&&RA.training.aufgaben)||6;let items=[];
+ if(l==="kn"){const e=Math.max(1,eff(id)),lo=Math.min(e,3),hi=Math.min(4,e+1);
+  items=pickBy(pool,it=>it.kn===id&&it.st>=lo&&it.st<=hi,n);
+  if(items.length<n)items=items.concat(pickBy(pool,it=>it.kn===id&&!items.includes(it)&&it.st>=lo-1,n-items.length));
+  if(items.length<n)items=items.concat(pickBy(pool,it=>it.kn===id&&!items.includes(it),n-items.length));}
+ else{const e=Math.max(1,effTh(id));items=pickBy(pool,it=>it.th===id&&it.st>=e,n);
+  if(items.length<n)items=items.concat(pickBy(pool,it=>it.th===id&&!items.includes(it),n-items.length));}
+ const ax=(l==="kn"?KN:TH).find(x=>x.id===id);
+ if(!items.length){alert("Dazu gibt es noch keine offenen Aufgaben.");return;}
+ cur={id:"kt:"+l+":"+id,kom:"train",tl:l,tid:id,a:{id:"kt",nr:"T",kom:"Training",t:"Training: "+ax.name,bez:ax.kurz,intro:escK(ax.ichkann)+(items.length<n?'<br><span class="small">Zu dieser Achse gibt es bisher '+items.length+' passende Aufgaben; mit jeder neuen Akte kommen weitere dazu.</span>':''),merk:""},items:items,res:[],i:-1,r:0,t0:0};
+ komIntro();}
+function komIntro(){const a=cur.a;app.innerHTML=head()+'<div class="card"><div class="small">'+a.kom+'</div><h2>'+escK(a.t)+'</h2><p>'+a.intro+'</p><p class="small">'+cur.items.length+' Aufgaben · ohne Punkte, ohne Bestenliste</p><div class="row"><button class="pri" onclick="next()">Los geht’s</button><button onclick="go(\'kom\')">Zurück</button></div></div>';nb(app);window.scrollTo(0,0);}
+function komFinish(){const c=cur,n=c.items.length;markDay();save();let h=head()+'<div class="card"><div class="small">'+c.a.kom+'</div><h2>'+c.r+' von '+n+' richtig</h2>';
+ if(c.kom==="check"){const L=lastH(),lv={},res={},thMiss={};
+  c.meta.forEach((m,i)=>{const r=c.res[i]||{ok:false,sure:false};const s=L.kn[m.kn]||m.want;res[m.kn]={ok:r.ok,sure:r.sure,st:m.st};
+   lv[m.kn]=r.ok?s:Math.max(1,Math.min(s,m.st-1));if(!r.ok&&m.th)thMiss[m.th]=1;});
+  K.check={d:today,res:res,lv:lv,thMiss:thMiss};ksave();
+  h+='<p class="muted">Der Abgleich steht jetzt im Kompass, dein Trainingsplan ist angepasst.</p><div class="row"><button class="pri" onclick="go(\'kom\')">Zum Abgleich</button></div></div>';}
+ else{h+=(c.sw||c.ur?'<div class="small">'+(c.sw?'<b>'+c.sw+'×</b> sicher und falsch – diese Begründungen lohnen sich besonders. ':'')+(c.ur?'<b>'+c.ur+'×</b> richtig, aber unsicher – liegen in der Fehlerkiste.':'')+'</div>':'')+
+  '<p class="muted">Eine Minute für dich: Wie bist du vorgegangen? Das hilft dir, die Strategie in die Klausur mitzunehmen.</p><div class="row"><button class="pri" onclick="showMeta()">Kurz reflektieren</button><button onclick="go(\'kom\')">Zum Kompass</button></div></div>';}
+ app.innerHTML=h;nb(app);cur=null;window.scrollTo(0,0);}
+
+/* --- Mein Vorgehen (Metakognition, nach der Arbeit) --- */
+function showMeta(){closeSheet();const M=RA.meta;const d=document.createElement("div");d.className="sheetbg";d.id="sheet";d.onclick=e=>{if(e.target===d)closeSheet();};
+ const qs=M.fragen.concat(M.plus?[M.plus]:[]);
+ d.innerHTML='<div class="sheet" role="dialog" aria-label="Mein Vorgehen"><h2>Mein Vorgehen</h2><div class="small">Bleibt nur auf deinem Handy.</div>'+qs.map(q=>'<div class="lbl" style="font-size:14px;color:var(--tx)"><b>'+escK(q.q)+'</b></div>'+
+  (q.o?'<div>'+q.o.map((o,i)=>'<span class="fchip" data-q="'+q.id+'" data-i="'+i+'" onclick="this.classList.toggle(\'on\')">'+escK(o)+'</span>').join("")+'</div>':'')+
+  (q.frei?'<textarea id="mq_'+q.id+'" rows="3" maxlength="400" style="width:100%;font:inherit;padding:8px;border:1px solid var(--bd2);border-radius:10px;background:var(--card);color:var(--tx)" placeholder="'+escK(q.vorschlag||"")+'"></textarea>':'')).join("")+
+  '<div class="row"><button class="pri" onclick="saveMeta()">Speichern</button><button onclick="closeSheet()">Abbrechen</button></div></div>';document.body.appendChild(d);}
+function saveMeta(){const M=RA.meta,a={};M.fragen.concat(M.plus?[M.plus]:[]).forEach(q=>{const ch=[...document.querySelectorAll('.fchip.on[data-q="'+q.id+'"]')].map(e=>q.o[+e.dataset.i]);const t=document.getElementById("mq_"+q.id);a[q.id]={c:ch,t:t?t.value.trim():""};});
+ K.meta.push({d:today,a:a});ksave();closeSheet();go("kom");}
+function metaCard(){if(!K.meta.length)return '';const m=K.meta[K.meta.length-1].a,M=RA.meta;const qs=M.fragen.concat(M.plus?[M.plus]:[]);
+ return '<div class="card"><div class="lexhead"><b>Mein Vorgehen</b><span class="small">'+K.meta.length+(K.meta.length===1?' Notiz':' Notizen')+'</span></div>'+qs.map(q=>{const x=m[q.id];if(!x||(!x.c.length&&!x.t))return '';return '<div class="small" style="margin-top:6px">'+escK(q.q)+'</div><div style="font-size:14.5px">'+escK(x.c.join(" · "))+(x.c.length&&x.t?' – ':'')+escK(x.t)+'</div>';}).join("")+'<div class="row"><button onclick="showMeta()">Neue Notiz</button></div></div>';}
+
+/* --- Unterrichtsfeedback (anonym, nur im Zeitfenster) --- */
+const FB=RA.feedback;
+function fbCard(){if(!FB)return '';
+ if(today<FB.von)return '<div class="small" style="margin:18px 4px">Ab '+fmtD(FB.von)+' kannst du hier anonym Rückmeldung zur Reihe geben.</div>';
+ if(today>FB.bis)return '';
+ if(K.fb)return '<div class="card" style="background:var(--okbg);color:var(--ok)"><b>Danke für deine Rückmeldung.</b> Die Auswertung für den Kurs gibt es am '+fmtD(FB.rueckkanal)+'.</div>';
+ return '<div class="card"><div class="lexhead"><h2>Rückmeldung an '+escK(RA.kurs.lehrkraft_dat||RA.kurs.lehrkraft)+'</h2><span class="small">anonym · 3 Min.</span></div><div class="small">Kein Name, kein Login. Es geht um den Unterricht, nicht um dich. Gespeichert werden nur deine Antworten und das Datum. Offen bis '+fmtD(FB.bis)+'.</div><div class="row"><button class="pri" onclick="showFB()">Rückmeldung geben</button></div></div>';}
+function showFB(){let h=head()+'<div class="card"><h2>Rückmeldung zur Reihe</h2><div class="small">„'+escK(RA.reihe.titel)+'“ · anonym</div>';
+ FB.achsen.forEach(a=>{h+='<div style="margin:14px 0 0"><b style="font-size:15px">'+escK(a.s)+'</b><div class="seg" role="group" aria-label="'+escK(a.kurz)+'" style="margin-top:6px">'+FB.skala.map((s,i)=>'<button data-a="'+a.id+'" data-v="'+(i+1)+'" onclick="fbTap(this)" style="font-size:12.5px;padding:8px 2px">'+escK(s)+'</button>').join("")+'</div></div>';});
+ h+='<div style="margin:16px 0 0"><b style="font-size:15px">'+escK(FB.stunde)+'</b><div>'+RA.stunden.filter(s=>s.datum<=today).map(s=>'<span class="fchip" data-st="'+s.id+'" onclick="document.querySelectorAll(\'[data-st]\').forEach(e=>e.classList.remove(\'on\'));this.classList.add(\'on\')">'+escK(s.titel)+'</span>').join("")+'</div></div>';
+ FB.offen.forEach((q,i)=>{h+='<div style="margin:16px 0 0"><b style="font-size:15px">'+escK(q)+'</b><textarea id="fo'+i+'" rows="3" maxlength="500" style="width:100%;font:inherit;padding:8px;margin-top:4px;border:1px solid var(--bd2);border-radius:10px;background:var(--card);color:var(--tx)"></textarea></div>';});
+ if(FB.kurscode)h+='<div style="margin:16px 0 0"><b style="font-size:15px">Kurscode</b> <span class="small">(nennt dir die Lehrkraft)</span><div><input type="text" id="fbcode" maxlength="20" autocomplete="off" aria-label="Kurscode"></div></div>';
+ h+='<div class="small" style="margin-top:10px">Schreib nichts, woran man dich oder andere erkennt – keine Namen.</div><div class="row"><button class="pri" onclick="fbSend()">Absenden</button><button onclick="go(\'kom\')">Abbrechen</button><span class="err" id="fberr"></span></div></div>';
+ app.innerHTML=h;window.scrollTo(0,0);}
+function fbTap(b){document.querySelectorAll('[data-a="'+b.dataset.a+'"]').forEach(e=>e.classList.toggle("on",e===b));}
+function fbSend(){const v={};let miss=0;FB.achsen.forEach(a=>{const e=document.querySelector('[data-a="'+a.id+'"].on');if(e)v[a.id]=+e.dataset.v;else miss++;});
+ const er=document.getElementById("fberr");if(miss){er.textContent="Bitte alle "+FB.achsen.length+" Aussagen einschätzen.";return;}
+ const st=document.querySelector("[data-st].on");const cd=document.getElementById("fbcode");if(FB.kurscode&&!(cd&&cd.value.trim())){er.textContent="Bitte den Kurscode eingeben.";return;}const body={reihe:RA.reihe.id,code:cd?cd.value.trim():"",a:v,st:st?st.dataset.st:"",o:FB.offen.map((q,i)=>(document.getElementById("fo"+i).value||"").trim().slice(0,500))};
+ if(!FB.url){er.textContent="Die Rückmeldung ist noch nicht eingerichtet – bitte später noch einmal.";return;}
+ er.textContent="Wird gesendet …";
+ const GR={Zeitfenster:"Die Rückmeldung ist gerade nicht geöffnet.",voll:"Es sind schon alle Rückmeldungen für diesen Kurs eingegangen.",Code:"Der Kurscode stimmt nicht.",Werte:"Bitte alle Aussagen einschätzen."};
+ fetch(FB.url,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(body)}).then(r=>r.json()).then(j=>{if(j.ok){K.fb=today;ksave();go("kom");}else er.textContent=GR[j.grund]||"Das hat nicht geklappt. Versuch es später noch einmal.";}).catch(()=>{er.textContent="Keine Verbindung. Versuch es gleich noch einmal.";});}
+
+/* --- Lehrkraftansicht (Adresse …/#lehrkraft) --- */
+function teacherView(data,demo){let h='<h1>Klassenspinne</h1><div class="sub">'+escK(RA.reihe.titel)+' · '+escK(RA.kurs.kurs+" "+RA.kurs.stufe)+(demo?' · <b>Beispieldaten (ausgedacht)</b>':'')+'</div>';
+ if(!data){h+='<div class="card"><div class="small">Schlüssel aus den Skripteigenschaften (LEHRKRAFT_KEY). Er wird nicht gespeichert.</div><div class="row"><input type="text" id="tkey" aria-label="Schlüssel" autocomplete="off"><button class="pri" onclick="teacherLoad()">Laden</button><button onclick="teacherDemo()">Beispiel ansehen</button><span class="err" id="terr"></span></div></div>';app.innerHTML=h;return;}
+ const ax=FB.achsen.map(a=>({id:a.id,kurz:a.kurz,lock:false}));const n=data.n||0;
+ h+='<div class="card"><div class="lexhead"><b>'+n+' von '+RA.kurs.groesse+' Rückmeldungen</b><span class="small">Skala 1–4</span></div>'+spider(ax,[data.vor?{cls:"vor",v:data.vor.m}:null,{cls:"klasse",v:data.m}].filter(Boolean),{label:"Klassenspinne"})+komLeg([["klasse","diese Reihe"]].concat(data.vor?[["vor",escK(data.vor.titel||"Vorreihe")]]:[]));
+ const srt=FB.achsen.slice().sort((a,b)=>(data.m[a.id]||0)-(data.m[b.id]||0));const d=srt[0],top=srt[srt.length-1];
+ h+='<table style="width:100%;font-size:15px;margin-top:8px;border-collapse:collapse">'+FB.achsen.map(a=>{const m=data.m[a.id]||0,v=(data.v&&data.v[a.id])||[];return '<tr><td style="padding:4px 0">'+escK(a.kurz)+'</td><td style="width:50%"><div class="bar" style="height:10px;margin:0"><i style="width:'+(m/4*100)+'%;background:'+(a===d?'#D85A30':'var(--acc)')+'"></i></div></td><td style="text-align:right;padding-left:8px"><b>'+m.toFixed(1)+'</b>'+(v.length?' <span class="small">('+v.join("/")+')</span>':'')+'</td></tr>';}).join("")+'</table>'+
+  '<div class="merk" style="background:var(--warnbg);color:var(--warn);border-color:#D85A30"><b>Delle für die Folgestunde:</b> '+escK(d.kurz)+' ('+(data.m[d.id]||0).toFixed(1)+') – „'+escK(d.s)+'“<br><b>Stärke:</b> '+escK(top.kurz)+' ('+(data.m[top.id]||0).toFixed(1)+')</div></div>';
+ const st=data.st||{};const sm=Math.max(1,...Object.values(st));
+ h+='<div class="card"><b>'+escK(FB.stunde)+'</b>'+RA.stunden.map(s=>'<div style="display:flex;gap:8px;align-items:center;margin:4px 0;font-size:14px"><span style="flex:0 0 46%">'+escK(s.titel)+'</span><div class="bar" style="flex:1;margin:0;height:10px"><i style="width:'+((st[s.id]||0)/sm*100)+'%;background:var(--acc)"></i></div><b style="width:22px;text-align:right">'+(st[s.id]||0)+'</b></div>').join("")+'</div>';
+ FB.offen.forEach((q,i)=>{const L=(data.o||[]).map(x=>x[i]).filter(Boolean);h+='<div class="card"><b>'+escK(q)+'</b>'+(L.length?'<ul style="margin:6px 0 0;padding-left:20px;font-size:15px">'+L.map(x=>'<li style="margin:4px 0">'+escK(x)+'</li>').join("")+'</ul>':'<div class="small">keine Antworten</div>')+'</div>';});
+ h+='<div class="row"><button onclick="location.hash=\'\';location.reload()">Schließen</button></div>';app.innerHTML=h;}
+function teacherLoad(){const k=(document.getElementById("tkey").value||"").trim(),er=document.getElementById("terr");if(!FB.url){er.textContent="Noch keine Skript-Adresse in der Reihenakte.";return;}er.textContent="Lädt …";
+ fetch(FB.url,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({aktion:"auswerten",reihe:RA.reihe.id,key:k})}).then(r=>r.json()).then(j=>{if(!j.ok){er.textContent=j.grund==="Schluessel"?"Schlüssel stimmt nicht.":"Fehler: "+(j.grund||"unbekannt");return;}teacherView(j,false);}).catch(()=>{er.textContent="Keine Verbindung zum Skript.";});}
+function teacherDemo(){teacherView({n:13,m:{ver:3.4,mat:3.6,den:3.5,tem:2.4,zus:3.1,lzt:2.8},v:{ver:[0,1,6,6],mat:[0,0,5,8],den:[0,1,5,7],tem:[1,6,5,1],zus:[0,3,6,4],lzt:[1,3,6,3]},st:{I1:2,I2:3,I3:5,I4:3,LZ3:0},
+ o:[["Die Planspiele und das Mystery.","Weniger Material pro Stunde, mehr Zeit für das Urteil."],["Dass wir selbst Kriterien finden.",""],["Die Karten aus OpenStreetMap.","Lernzeit 2 war zu lang."]],vor:{titel:"Vorreihe (Beispiel)",m:{ver:3.1,mat:3.2,den:3.0,tem:2.9,zus:2.8,lzt:2.6}}},true);}
+
+/* --- Einhängen in die bestehende App --- */
+document.head.insertAdjacentHTML('beforeend','<style>.tabs{gap:3px}.tabs button{padding:7px 4px;font-size:12.5px;flex:1 1 auto}</style>');
+const _rK=render;render=function(){if(S.tab==="kom"){komRender();return;}_rK();
+ if(S.tab==="akten"){const L=lastH();const c='<div class="card akte" onclick="go(\'kom\')" style="border-color:var(--acc)"><div class="nr" style="background:var(--accbg);color:var(--acc)">↗</div><div style="flex:1"><div class="small">'+(L?'Zuletzt eingeschätzt am '+fmtD(L.d):'Neu · 2 Minuten')+'</div><h3>Klausurkompass: Wo stehst du?</h3><div class="small">'+(L?'Trainingsplan und Netz ansehen':'Selbsteinschätzung, Kurzcheck und dein persönlicher Trainingsplan')+'</div></div></div>';
+  const p=app.querySelector("p.muted");if(p)p.insertAdjacentHTML("afterend",c);}};
+const _fK=finish;finish=function(){if(cur&&cur.kom){komFinish();return;}_fK();};
+const _iK=showIntro;showIntro=function(){if(cur&&cur.kom){komIntro();return;}_iK();};
+if(location.hash==="#lehrkraft"){teacherView(null);}else{if(location.hash==="#kompass")S.tab="kom";render();}
+
 </script>
 </body>
 </html>
