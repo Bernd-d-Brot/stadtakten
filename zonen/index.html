@@ -1077,7 +1077,7 @@ function showLogin(after){
  '<div class="lbl">Spielername (Spitzname, kein voller Name)</div><input type="text" id="lgn" maxlength="16" value="'+(u.name||'')+'" autocomplete="off" placeholder="z. B. Monsunheld">'+
  '<div class="lbl">Kurs</div><select id="lgk">'+KURSE.map(k=>'<option'+(u.kurs===k?' selected':'')+'>'+k+'</option>').join('')+'</select>'+
  '<div class="lbl">PIN (4 Ziffern, damit niemand unter deinem Namen spielt)</div><input type="tel" id="lgp" maxlength="4" inputmode="numeric" autocomplete="off" placeholder="••••">'+
- '<div class="notice">Die Bestenliste sehen alle EF-Kurse. Nimm einen Spitznamen, keinen vollen Namen. Gespeichert werden nur Spielername, Kurs, Punkte und Zeit.</div>'+
+ '<div class="notice">Die Bestenliste sehen alle EF-Kurse. Nimm einen Spitznamen, keinen vollen Namen. Gespeichert werden nur Spielername, Kurs, Punkte, Zeit und ein verschlüsselter Prüfwert deiner PIN.</div>'+
  '<div class="row"><button class="gold" onclick="doLogin(\''+(after||'')+'\')">Weiter</button>'+(S.user?'<button onclick="logout()">Abmelden</button>':'')+'<span class="err" id="lge"></span></div>';
  sheet(h,"Anmelden");}
 async function doLogin(after){
